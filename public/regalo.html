@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <!-- Página de la campaña «video de regalo» (2026-11-23): una sola acción, reclamar el video gratis entrando con Google.
+       Fuera de los buscadores (noindex): la portada principal sigue siendo reelnext.io. -->
+  <!-- Google Analytics (cuenta ReelNext, etiqueta GTM-MQ7Z6DCQ): solo en reelnext.io y sus subdominios -->
+  <script>
+    if (/(^|\.)reelnext\.io$/.test(location.hostname)) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        dataLayer.push(arguments);
+      };
+      gtag("js", new Date());
+      var gaTag = document.createElement("script");
+      gaTag.async = true;
+      gaTag.src = "https://www.googletagmanager.com/gtm.js?id=GTM-MQ7Z6DCQ";
+      document.head.appendChild(gaTag);
+    }
+  </script>
+  <!-- Píxel de Meta (conjunto de datos 1379623348575732): visita de la página y clic en «Reclamar» como Lead. Solo en reelnext.io. -->
+  <script>
+    if (/(^|\.)reelnext\.io$/.test(location.hostname)) {
+      !function (f, b, e, v, n, t, s) {
+        if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+        if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+        t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+      }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+      fbq("init", "1379623348575732");
+      fbq("track", "PageView");
+      document.addEventListener("click", function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="/auth/google/login"]') : null;
+        if (a && window.fbq) fbq("track", "Lead", { content_name: "regalo · " + (a.getAttribute("data-lugar") || "boton") });
+      }, true);
+    }
+  </script>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f1113" />
+  <title>Tu primer video con IA, de regalo — ReelNext</title>
+  <meta name="description" content="Creá tu cuenta de ReelNext con Google y hacé tu primer video vertical con IA para TikTok, Reels o Shorts sin pagar. Sin tarjeta." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://reelnext.io/regalo" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ReelNext" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:url" content="https://reelnext.io/regalo" />
+  <meta property="og:title" content="Tu primer video con IA, de regalo" />
+  <meta property="og:description" content="Creá tu cuenta con Google y hacé tu primer video vertical para TikTok, Reels o Shorts sin pagar. Sin tarjeta." />
+  <meta property="og:image" content="https://reelnext.io/og.png" />
+  <link rel="stylesheet" href="/landing.css?v=3" />
+  <link rel="preload" href="/fonts/unbounded-v12.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/space-grotesk-v22.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    /* Solo de esta página: portada con el video de regalo en un celular (sin 3D) */
+    .barra { background: #0f1113e6; backdrop-filter: blur(14px); border-bottom: 1px solid var(--linea); }
+    .regalo-portada { position: relative; overflow: hidden; padding: 112px 0 70px; }
+    .regalo-portada::before { content: ""; position: absolute; right: -200px; top: -120px; width: 900px; height: 900px; background: radial-gradient(circle, #d1fe171f, transparent 62%); pointer-events: none; }
+    .regalo-portada .envolver { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+    .regalo-portada h1 { font-size: clamp(34px, 5vw, 64px); line-height: 1.02; text-wrap: balance; opacity: 0; transform: translateY(26px); animation: entra .8s .1s cubic-bezier(.2,.8,.2,1) forwards; }
+    .regalo-portada h1 span { display: inline; opacity: 1; transform: none; animation: none; }
+    .btn-grande { font-size: 18px; padding: 18px 28px; }
+    .incluye { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 18px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 14.5px; opacity: 0; animation: entra .8s .75s forwards; }
+    .incluye li::before { content: "✓ "; color: var(--lima); font-weight: 700; }
+    .celu { position: relative; justify-self: center; width: min(320px, 78vw); aspect-ratio: 9 / 16; border-radius: 34px; padding: 10px; background: linear-gradient(160deg, #2a2e33, #15171a); border: 1px solid #ffffff1f; box-shadow: 0 40px 90px #000c, 0 0 60px #d1fe1726; cursor: pointer; }
+    .celu video { width: 100%; height: 100%; object-fit: cover; border-radius: 26px; display: block; background: #000; pointer-events: none; }
+    .celu .sello { position: absolute; left: 50%; bottom: -16px; translate: -50% 0; white-space: nowrap; padding: 8px 14px; border-radius: 999px; background: var(--lima); color: #0f1113; font-weight: 700; font-size: 13.5px; box-shadow: 0 10px 30px #000a; }
+    .regalo-pasos .paso:nth-child(n) { margin-left: 0; }
+    .regalo-pasos .pasos { grid-template-columns: repeat(3, 1fr); }
+    .regalo-pasos .paso { grid-template-columns: 1fr; gap: 10px; max-width: none; }
+    @media (max-width: 860px) {
+      .regalo-portada { padding: 92px 0 60px; }
+      .regalo-portada .envolver { grid-template-columns: 1fr; gap: 44px; }
+      .regalo-portada .acciones .btn { flex: 1 1 auto; justify-content: center; }
+      .regalo-pasos .pasos { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 440px) { .btn-grande { font-size: 16.5px; padding: 16px 18px; } }
+    @media (prefers-reduced-motion: reduce) { .regalo-portada h1, .incluye { opacity: 1 !important; transform: none !important; } }
+  </style>
+</head>
+<body class="landing">
+  <header class="barra" id="barra">
+    <div class="envolver">
+      <a class="logo" href="/"><img src="/logo.png" alt="ReelNext" width="40" height="40" />REELNEXT <span>STUDIO</span></a>
+      <a class="entrar" data-lugar="barra" href="https://studio.reelnext.io/auth/google/login">Reclamar mi video</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Portada: el regalo y el único botón, con un video real del tipo que se regala -->
+    <section class="regalo-portada">
+      <div class="envolver">
+        <div class="texto">
+          <span class="pildora"><b></b>Regalo de bienvenida</span>
+          <h1>Tu primer video con IA, <span class="degrade">de regalo</span>.</h1>
+          <p class="bajada">Creá tu cuenta de ReelNext con Google y hacé un video vertical listo para TikTok, Reels o Shorts sin pagar nada. Escribís el tema y ReelNext arma el guion, la voz, las ilustraciones animadas, la música y los subtítulos.</p>
+          <div class="acciones">
+            <a class="btn btn-luz btn-grande" data-lugar="portada" href="https://studio.reelnext.io/auth/google/login">
+              <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+              Reclamar mi video de regalo
+            </a>
+          </div>
+          <ul class="incluye">
+            <li>Sin tarjeta</li>
+            <li>Entrás con Google en un paso</li>
+            <li>Lo descargás en MP4 vertical</li>
+          </ul>
+          <p class="letra-chica">Al continuar aceptás los <a href="https://studio.reelnext.io/terminos">Términos del servicio</a>.</p>
+        </div>
+        <div class="celu" id="celu-regalo">
+          <video data-v="regalo" data-sonido muted loop playsinline preload="none"></video>
+          <button class="sonido sonido-fijo" id="sonido-regalo" type="button" hidden></button>
+          <span class="sello">🎁 Un video como este, de regalo</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo se reclama -->
+    <section class="bloque regalo-pasos" style="padding-top:20px">
+      <div class="envolver">
+        <h2 class="titulo-seccion aparece">Cómo lo reclamás, en <span class="degrade">3 pasos</span></h2>
+        <ol class="pasos" style="list-style:none;padding:0;margin-bottom:0">
+          <li class="paso aparece"><span class="num degrade">01</span><div><h3>Entrás con Google</h3><p>Tocás «Reclamar» y elegís tu cuenta de Google. Tu cuenta de ReelNext se crea sola y el regalo ya queda cargado.</p></div></li>
+          <li class="paso aparece"><span class="num degrade">02</span><div><h3>Escribís el tema</h3><p>Un personaje, un hecho histórico, una curiosidad. ReelNext escribe el guion, pone la voz, anima las ilustraciones y suma música y subtítulos.</p></div></li>
+          <li class="paso aparece"><span class="num degrade">03</span><div><h3>Lo descargás</h3><p>Te queda un MP4 vertical de 1080×1920 con la descripción y los hashtags listos para copiar y subir.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Lo que hace ReelNext (los mismos ejemplos de la portada) -->
+    <section class="bloque" style="padding-top:0">
+      <div class="envolver">
+        <h2 class="titulo-seccion aparece">Y esto es todo lo que podés crear con ReelNext</h2>
+        <div class="formatos">
+          <article class="tarjeta aparece" style="--tono:#d1fe17"><span class="chip">VIDEOS</span><div class="marco"><video data-v="keanu" muted loop playsinline preload="none"></video></div><h3>Videos</h3><p>Mini documentales y rankings con imágenes generadas por IA, voz natural y música según el tema.</p></article>
+          <article class="tarjeta aparece" style="--tono:#d1fe17"><span class="chip">VIRALES</span><div class="marco"><video data-v="viral" muted loop playsinline preload="none"></video></div><h3>Virales</h3><p>Un gancho fuerte, frases cortas con ritmo y una portada que frena el dedo.</p></article>
+          <article class="tarjeta aparece" style="--tono:#d1fe17"><span class="chip">EXPLICATIVOS</span><div class="marco"><video data-v="enterre" muted loop playsinline preload="none"></video></div><h3>Explicativos</h3><p>Motion graphics animados: números que cuentan, comparaciones, pasos y diagramas que se arman mientras la voz explica.</p></article>
+          <article class="tarjeta aparece" style="--tono:#d1fe17"><span class="chip">LISTAS</span><div class="marco"><video data-v="lista" muted loop playsinline preload="none"></video></div><h3>Listas</h3><p>Frases, consejos y listas que se leen de un vistazo, con un diseño que engancha en los primeros segundos.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preguntas sobre el regalo (lo que dice cada respuesta está verificado en el estudio: lib/pricing-settings.mjs y lib/accounts.mjs) -->
+    <section class="bloque" style="padding-top:0">
+      <div class="envolver">
+        <h2 class="titulo-seccion aparece">Sobre el regalo</h2>
+        <div class="preguntas">
+          <details class="aparece"><summary>¿Qué incluye el regalo?</summary><p>Al crear tu cuenta recibís créditos de regalo que alcanzan para un video con ilustraciones animadas, voz, música y subtítulos, como el del ejemplo. Los otros formatos usan otra cantidad de créditos, y siempre ves el precio antes de crear.</p></details>
+          <details class="aparece"><summary>¿Tengo que poner una tarjeta?</summary><p>No. Entrás con tu cuenta de Google y el regalo ya está en tu cuenta.</p></details>
+          <details class="aparece"><summary>¿Es una sola vez?</summary><p>Sí, el regalo es uno por cuenta. Después, si querés seguir creando, los créditos vienen con los planes mensuales que ves dentro del estudio.</p></details>
+          <details class="aparece"><summary>¿Puedo subir el video a mis redes?</summary><p>Sí. Lo descargás en MP4 vertical, el formato de TikTok, Reels y Shorts, con la descripción y los hashtags listos para copiar.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Llamada final -->
+    <section class="cierre">
+      <div class="envolver">
+        <h2 class="aparece">Tu primer video está a <span class="degrade">un tema</span> de distancia.</h2>
+        <p class="regalo aparece">🎁 <b>Es gratis y sin tarjeta.</b> Creá tu cuenta y hacelo hoy.</p>
+        <a class="btn btn-luz btn-grande aparece" data-lugar="cierre" href="https://studio.reelnext.io/auth/google/login">Reclamar mi video de regalo</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="envolver">
+      <span>ReelNext © 2026</span>
+      <nav aria-label="Legales">
+        <a href="https://studio.reelnext.io/terminos">Términos del servicio</a>
+        <a href="/privacy.html">Política de privacidad</a>
+        <a href="mailto:soporte@reelnext.io">Contacto</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      var VERSION_MEDIA = "v1";
+      var video = function (k) { return "/media/" + k + "-" + VERSION_MEDIA + ".mp4"; };
+      var foto = function (k) { return "/media/" + k + "-" + VERSION_MEDIA + ".jpg"; };
+
+      // Ejemplos: la foto se ve enseguida y el video se pide cuando está por aparecer
+      var cercanos = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var v = e.target;
+          v.src = video(v.dataset.v);
+          v.play().catch(function () {});
+          cercanos.unobserve(v);
+        });
+      }, { rootMargin: "300px 0px" });
+      document.querySelectorAll("video[data-v]").forEach(function (v) {
+        v.muted = true;
+        v.poster = foto(v.dataset.v);
+        if (!v.hasAttribute("data-sonido")) cercanos.observe(v);
+      });
+      var arrancarTodo = function () {
+        document.querySelectorAll("video:not([data-sonido])").forEach(function (v) { if (v.src && v.paused) v.play().catch(function () {}); });
+      };
+      ["pointerdown", "touchstart", "scroll", "keydown"].forEach(function (ev) { addEventListener(ev, arrancarTodo, { passive: true }); });
+
+      // El celular del regalo: suena mientras está a la vista; tocarlo silencia o vuelve a hacer sonar.
+      // Si el navegador no deja arrancar con sonido, arranca mudo y el sonido se prende con el primer toque.
+      var celu = document.getElementById("celu-regalo");
+      var v = celu.querySelector("video");
+      var cartel = document.getElementById("sonido-regalo");
+      var quiere = true, aLaVista = false;
+      function pintar() {
+        var suena = !v.muted && !v.paused;
+        cartel.hidden = !aLaVista;
+        cartel.classList.toggle("suena", suena);
+        cartel.textContent = suena ? "🔊 Tocá para silenciar" : "🔇 Tocá para escuchar";
+      }
+      function reproducir() {
+        if (!v.src) v.src = video("regalo");
+        v.muted = !quiere;
+        v.play().then(pintar).catch(function () {
+          v.muted = true;
+          v.play().then(pintar).catch(pintar);
+        });
+        pintar();
+      }
+      function alternar(e) {
+        if (e) e.stopPropagation();
+        quiere = v.muted || v.paused;
+        reproducir();
+      }
+      celu.addEventListener("click", alternar);
+      cartel.addEventListener("click", alternar);
+      new IntersectionObserver(function (es) {
+        aLaVista = es[0].isIntersecting;
+        if (aLaVista) reproducir();
+        else { v.muted = true; v.pause(); pintar(); }
+      }, { threshold: 0.45 }).observe(celu);
+      var primerToque = function () { if (aLaVista && quiere && v.muted) reproducir(); };
+      ["click", "keydown"].forEach(function (ev) { addEventListener(ev, primerToque); });
+
+      // Secciones que se asientan al bajar
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var hermanos = [].filter.call(e.target.parentElement.children, function (x) { return x.classList.contains("aparece"); });
+          e.target.style.transitionDelay = Math.max(0, hermanos.indexOf(e.target)) * 90 + "ms";
+          e.target.classList.add("visto");
+          io.unobserve(e.target);
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll(".aparece").forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>
