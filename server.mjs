@@ -249,6 +249,17 @@ const requireAjax = (req, res, next) =>
     ? next()
     : res.status(400).json({ ok: false, error: "Petición no válida." });
 
+// 28/11: TikTok aprobó la publicación directa (27/11) y conectar TikTok pasó al estudio («Mis redes», solo con suscripción).
+// La herramienta de /tiktok ya no se usa: /tiktok, /auth/login y /auth/callback llevan al estudio. Si hay sesión de Google, se
+// entra directo a «Mis redes»; si no, primero se inicia sesión. /auth/callback sigue respondiendo: es la dirección aprobada por TikTok.
+const ESTUDIO = (env("STUDIO_URL") || "https://studio.reelnext.io").replace(/\/+$/, "");
+const ENTRAR_A_REDES = `${ESTUDIO}/auth/google/login?redes=1`;
+const HERRAMIENTA_CERRADA = true;
+if (HERRAMIENTA_CERRADA) {
+  app.get(["/tiktok", "/tiktok/", "/tiktok.html", "/auth/login", "/auth/callback"], (_req, res) => res.redirect(302, ENTRAR_A_REDES));
+  app.post("/api/upload", (_req, res) => res.status(410).json({ ok: false, error: "Ahora TikTok se conecta desde ReelNext Studio, en «Mis redes»." }));
+}
+
 app.get("/auth/login", (req, res) => {
   const state = crypto.randomBytes(16).toString("hex");
   setCookie(res, "oauth_state", state, 600);
