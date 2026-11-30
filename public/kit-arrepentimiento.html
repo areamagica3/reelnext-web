@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <!-- Botón de arrepentimiento del kit (Ley 24.240 art. 34 y Res. 424/2020): sin registrarse, con código de trámite inmediato. -->
+  <script>
+    if (/(^|\.)reelnext\.io$/.test(location.hostname)) {
+      !function (f, b, e, v, n, t, s) {
+        if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+        if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+        t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+      }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+      fbq("init", "1379623348575732");
+      fbq("track", "PageView");
+    }
+  </script>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#0f1113" />
+  <title>Botón de arrepentimiento · Kit ReelNext</title>
+  <link rel="stylesheet" href="/landing.css?v=3" />
+  <style>
+    body { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+    .caja { width: 100%; max-width: 580px; background: #16191c; border: 1px solid var(--linea); border-radius: 28px; padding: 34px 28px; }
+    .caja h1 { font-size: clamp(26px, 6vw, 34px); line-height: 1.1; margin: 14px 0 12px; }
+    .caja p { color: var(--muted); line-height: 1.55; }
+    label { display: block; font-weight: 700; margin: 14px 0 6px; }
+    input, textarea { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--linea); background: #0f1113; color: var(--ink); font: inherit; }
+    textarea { min-height: 90px; resize: vertical; }
+    .error { color: #ff8a8a; min-height: 1em; margin-top: 10px; }
+    .codigo { font-family: Unbounded, sans-serif; font-size: 28px; color: var(--lima); margin: 10px 0; letter-spacing: .04em; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="landing">
+  <main class="caja">
+    <a class="logo" href="/kit" style="text-decoration:none"><img src="/logo.png" alt="" width="32" height="32" style="vertical-align:middle;border-radius:8px" /> <span style="font-family:Unbounded;font-weight:700">REELNEXT KIT</span></a>
+    <div id="formulario">
+      <h1>Botón de arrepentimiento</h1>
+      <p>Si compraste el Kit ReelNext y te arrepentiste, completá estos datos. No hace falta crear una cuenta. Al enviarlo te damos un código de trámite y te respondemos al correo que dejes.</p>
+      <p><b style="color:var(--ink)">Importante:</b> la devolución corresponde si todavía no descargaste el kit ni la guía y estás dentro de los 10 días de la compra. Una vez descargados, por ser archivos digitales, no tienen devolución. Detalle en los <a href="/kit/terminos" style="color:var(--ink)">términos del kit</a>.</p>
+      <form id="f">
+        <label for="nombre">Nombre y apellido</label><input id="nombre" name="nombre" required maxlength="120" autocomplete="name" />
+        <label for="email">Correo para responderte</label><input id="email" name="email" type="email" required maxlength="160" autocomplete="email" />
+        <label for="operacion">Número de operación de Mercado Pago</label><input id="operacion" name="operacion" inputmode="numeric" required maxlength="24" placeholder="Está en el comprobante de pago" />
+        <label for="motivo">Motivo (opcional)</label><textarea id="motivo" name="motivo" maxlength="1000"></textarea>
+        <button class="btn btn-luz btn-grande" type="submit" style="margin-top:18px">Enviar pedido de arrepentimiento</button>
+        <p class="error" id="error" role="alert"></p>
+      </form>
+    </div>
+    <div id="hecho" hidden>
+      <h1>Recibimos tu pedido.</h1>
+      <p>Tu código de trámite es:</p>
+      <div class="codigo" id="codigo"></div>
+      <p>Guardalo. Te vamos a escribir al correo que dejaste. Si necesitás algo más, escribinos a <a href="mailto:soporte@reelnext.io" style="color:var(--ink)">soporte@reelnext.io</a> con este código.</p>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var f = document.getElementById("f");
+      f.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var err = document.getElementById("error");
+        err.textContent = "";
+        var datos = { nombre: f.nombre.value, email: f.email.value, operacion: f.operacion.value, motivo: f.motivo.value };
+        fetch("/api/kit/arrepentimiento", { method: "POST", headers: { "X-Requested-With": "fetch", "Content-Type": "application/json" }, body: JSON.stringify(datos) })
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (!d.codigo) throw new Error(d.error || "No se pudo enviar.");
+            document.getElementById("codigo").textContent = d.codigo;
+            try { if (window.fbq) fbq("trackCustom", "KitArrepentimiento", { operacion: datos.operacion }); } catch (e) {}
+            document.getElementById("formulario").hidden = true;
+            document.getElementById("hecho").hidden = false;
+          })
+          .catch(function (e) { err.textContent = e.message + " Si sigue, escribinos a soporte@reelnext.io."; });
+      });
+    })();
+  </script>
+</body>
+</html>

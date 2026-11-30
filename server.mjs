@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 import express from "express";
+import { montarKit } from "./kit.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 try {
@@ -481,6 +482,8 @@ app.get("/api/status/:publishId", requireUser, async (req, res) => {
 // La herramienta de TikTok vive en /tiktok (la portada de ReelNext ocupa /). /auth/callback sigue igual: es la dirección aprobada por TikTok.
 // Express no distingue /tiktok de /tiktok/ en las rutas: se mira la dirección exacta para no redirigir en círculo.
 app.use((req, res, next) => (req.method === "GET" && /^\/tiktok\/(\?|$)/.test(req.originalUrl) ? res.redirect(301, "/tiktok") : next()));
+// Kit ReelNext (producto descargable, cambio de diciembre de 2026): rutas propias antes de los archivos públicos.
+montarKit(app, { db, dataDir: DATA_DIR, baseUrl: BASE_URL, secreto: SESSION_SECRET });
 app.use(express.static(path.join(HERE, "public"), { extensions: ["html"] }));
 
 const HOST = env("HOST") || "127.0.0.1"; // en Docker se pone 0.0.0.0: el contenedor no publica puertos, solo Traefik llega a él

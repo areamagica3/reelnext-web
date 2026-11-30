@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <!-- Página de descarga del kit: llega desde Mercado Pago con payment_id y external_reference; el servidor verifica el pago. -->
+  <script>
+    if (/(^|\.)reelnext\.io$/.test(location.hostname)) {
+      !function (f, b, e, v, n, t, s) {
+        if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+        if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+        t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+      }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+      fbq("init", "1379623348575732");
+      fbq("track", "PageView");
+    }
+  </script>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0f1113" />
+  <title>Tu descarga · Kit ReelNext</title>
+  <link rel="stylesheet" href="/landing.css?v=3" />
+  <style>
+    body { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+    .caja { width: 100%; max-width: 580px; background: #16191c; border: 1px solid var(--linea); border-radius: 28px; padding: 34px 28px; }
+    .caja h1 { font-size: clamp(26px, 6vw, 36px); line-height: 1.08; margin: 14px 0 12px; }
+    .caja p { color: var(--muted); line-height: 1.55; }
+    .bajar { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; margin-top: 12px; padding: 16px 20px; border-radius: 18px; background: #0f1113; border: 1px solid var(--linea); color: var(--ink); font-weight: 700; }
+    .bajar.principal { background: var(--lima); color: #0f1113; border-color: var(--lima); }
+    .bajar small { display: block; font-weight: 500; opacity: .75; font-size: 13.5px; }
+    .nota { margin-top: 20px; background: #0f1113; border-left: 4px solid var(--lima); border-radius: 12px; padding: 14px 16px; font-size: 14.5px; color: var(--ink); }
+    .gira { width: 34px; height: 34px; border-radius: 99px; border: 4px solid var(--linea); border-top-color: var(--lima); animation: g 1s linear infinite; margin: 8px 0 14px; }
+    @keyframes g { to { transform: rotate(360deg); } }
+    [hidden] { display: none !important; }
+    .pasos { color: var(--ink); line-height: 1.6; padding-left: 20px; }
+  </style>
+</head>
+<body class="landing">
+  <main class="caja" aria-live="polite">
+    <a class="logo" href="/kit" style="text-decoration:none"><img src="/logo.png" alt="" width="32" height="32" style="vertical-align:middle;border-radius:8px" /> <span style="font-family:Unbounded;font-weight:700">REELNEXT KIT</span></a>
+
+    <div id="espera">
+      <h1>Estamos confirmando tu pago…</h1>
+      <div class="gira" aria-hidden="true"></div>
+      <p>Tarda unos segundos. No cierres esta página.</p>
+    </div>
+
+    <div id="listo" hidden>
+      <h1>¡Listo! Tu kit es tuyo.</h1>
+      <p>Bajá los dos archivos y empezá por la guía: te lleva paso a paso desde la instalación.</p>
+      <p style="font-size:13.5px">Es un producto digital: al descargarlo, la compra ya no tiene devolución (<a href="/kit/terminos" style="color:var(--ink)">términos</a>).</p>
+      <a class="bajar principal" id="b-kit" href="#"><span>Bajar el kit<small>Carpeta comprimida (.zip)</small></span><span aria-hidden="true">↓</span></a>
+      <a class="bajar" id="b-guia" href="#"><span>Bajar la guía<small>PDF, 28 páginas</small></span><span aria-hidden="true">↓</span></a>
+      <div class="nota"><b>Guardá la dirección de esta página</b> (o el número de operación de Mercado Pago): te sirve para volver a bajar los archivos.</div>
+      <p style="margin-top:18px"><b style="color:var(--ink)">Primeros pasos:</b></p>
+      <ol class="pasos"><li>Descomprimí el .zip en Documentos.</li><li>Abrí la carpeta <b>reelnext-kit</b> con Claude, en el modo Code.</li><li>Escribile: «Instalá lo que hace falta para usar este kit».</li></ol>
+    </div>
+
+    <div id="pendiente" hidden>
+      <h1>Tu pago se está acreditando.</h1>
+      <p>Pasa con algunos medios de pago, como el efectivo. Cuando Mercado Pago lo apruebe, esta misma página te va a mostrar la descarga.</p>
+      <a class="bajar principal" id="ticket" href="#" target="_blank" rel="noopener" hidden><span>Ver el cupón para pagar<small>Rapipago o Pago Fácil</small></span><span aria-hidden="true">↗</span></a>
+      <a class="bajar" href="" onclick="location.reload();return false"><span>Volver a revisar</span><span aria-hidden="true">↻</span></a>
+      <div class="nota"><b>Guardá la dirección de esta página</b> para volver más tarde.</div>
+    </div>
+
+    <div id="no" hidden>
+      <h1>No encontramos un pago aprobado.</h1>
+      <p id="no-texto">Si pagaste y ves este mensaje, esperá un minuto y tocá «Volver a revisar».</p>
+      <a class="bajar" href="" onclick="location.reload();return false"><span>Volver a revisar</span><span aria-hidden="true">↻</span></a>
+      <p style="margin-top:16px"><a href="/kit" style="color:var(--ink)">Volver a la página del kit</a></p>
+    </div>
+
+    <p style="margin-top:24px;font-size:14px">¿Algún problema? Escribinos a <a href="mailto:soporte@reelnext.io" style="color:var(--ink)">soporte@reelnext.io</a> con tu número de operación. · <a href="/kit/arrepentimiento" style="color:var(--ink)">Botón de arrepentimiento</a></p>
+  </main>
+  <script>
+    (function () {
+      var ver = function (id) { ["espera", "listo", "pendiente", "no"].forEach(function (x) { document.getElementById(x).hidden = x !== id; }); };
+      var q = new URLSearchParams(location.search);
+      var pago = q.get("payment_id") || q.get("collection_id") || "";
+      var ref = q.get("external_reference") || "";
+      var intentos = 0;
+      var ev = function (nombre, datos) { try { if (window.fbq) fbq("trackCustom", nombre, datos || {}); } catch (e) {} };
+      ["b-kit", "b-guia"].forEach(function (id) {
+        document.getElementById(id).addEventListener("click", function () { ev("KitDescarga", { archivo: id === "b-kit" ? "kit" : "guia", operacion: pago }); });
+      });
+      function revisar() {
+        if (!pago || !ref) return ver("no");
+        fetch("/api/kit/estado?pago=" + encodeURIComponent(pago) + "&ref=" + encodeURIComponent(ref))
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (d.estado === "aprobado") {
+              document.getElementById("b-kit").href = d.links.kit;
+              document.getElementById("b-guia").href = d.links.guia;
+              try {
+                var k = "kit-compra-" + pago;
+                if (window.fbq && !localStorage.getItem(k)) {
+                  fbq("track", "Purchase", { content_name: "Kit ReelNext", content_ids: ["kit-reelnext"], content_type: "product", value: d.monto || 0, currency: "ARS" }, { eventID: k });
+                  localStorage.setItem(k, "1");
+                }
+              } catch (e) {}
+              return ver("listo");
+            }
+            if (d.estado === "pendiente") {
+              if (d.ticket) { var t = document.getElementById("ticket"); t.href = d.ticket; t.hidden = false; }
+              if (++intentos < 4) return setTimeout(revisar, 4000);
+              ev("KitPagoPendiente", { operacion: pago });
+              return ver("pendiente");
+            }
+            if (d.estado === "devuelto") document.getElementById("no-texto").textContent = "Este pago fue devuelto, así que la descarga ya no está disponible.";
+            if (d.estado === "error" && ++intentos < 4) return setTimeout(revisar, 3000);
+            ver("no");
+          })
+          .catch(function () { if (++intentos < 4) return setTimeout(revisar, 3000); ver("no"); });
+      }
+      revisar();
+    })();
+  </script>
+</body>
+</html>

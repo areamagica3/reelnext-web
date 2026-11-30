@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <!-- Kit ReelNext (diciembre de 2026): producto descargable para hacer videos animados con Claude y código. No es el estudio.
+       Fuera de los buscadores (noindex): llega tráfico de Meta. El precio lo informa el servidor (/api/kit/precio). -->
+  <script>
+    if (/(^|\.)reelnext\.io$/.test(location.hostname)) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag("js", new Date());
+      var gaTag = document.createElement("script");
+      gaTag.async = true;
+      gaTag.src = "https://www.googletagmanager.com/gtm.js?id=GTM-MQ7Z6DCQ";
+      document.head.appendChild(gaTag);
+    }
+  </script>
+  <!-- Píxel de Meta (conjunto 1379623348575732): visita, ViewContent y InitiateCheckout al tocar «Comprar». Solo en reelnext.io. -->
+  <script>
+    if (/(^|\.)reelnext\.io$/.test(location.hostname)) {
+      !function (f, b, e, v, n, t, s) {
+        if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+        if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+        t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+      }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+      fbq("init", "1379623348575732");
+      fbq("track", "PageView");
+      fbq("track", "ViewContent", { content_name: "Kit ReelNext", content_ids: ["kit-reelnext"], content_type: "product" });
+    }
+  </script>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f1113" />
+  <title>Kit ReelNext — videos animados escribiéndole a Claude</title>
+  <meta name="description" content="Un kit para hacer videos animados verticales con Claude: 7 estilos, Jack como personaje, voz con tiempos exactos, música propia y el método paso a paso. Pago único." />
+  <meta name="robots" content="noindex, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ReelNext" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:url" content="https://reelnext.io/kit" />
+  <meta property="og:title" content="Kit ReelNext · videos animados con Claude" />
+  <meta property="og:description" content="7 estilos de animación, un personaje, voz con tiempos exactos y el método completo. Pago único." />
+  <meta property="og:image" content="https://reelnext.io/media/kit-jack.jpg" />
+  <link rel="stylesheet" href="/landing.css?v=3" />
+  <link rel="preload" href="/fonts/unbounded-v12.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/space-grotesk-v22.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    .barra { background: #0f1113e6; backdrop-filter: blur(14px); border-bottom: 1px solid var(--linea); }
+    .k-portada { position: relative; overflow: hidden; padding: 112px 0 64px; }
+    .k-portada::before { content: ""; position: absolute; left: -260px; top: -160px; width: 900px; height: 900px; background: radial-gradient(circle, #7c5cff26, transparent 62%); pointer-events: none; }
+    .k-portada .envolver { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center; }
+    .k-portada h1 { font-size: clamp(34px, 5.2vw, 66px); line-height: 1.02; text-wrap: balance; margin: 18px 0 16px; }
+    .k-bajada { font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); max-width: 560px; line-height: 1.5; }
+    .k-precio { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 26px 0 8px; }
+    .k-precio .ahora { font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(34px, 4vw, 46px); color: var(--ink); }
+    .k-precio .antes { color: var(--muted); font-size: 18px; text-decoration: line-through; }
+    .k-precio .off { background: var(--lima); color: #0f1113; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 14px; padding: 6px 10px; border-radius: 10px; }
+    .k-nota-precio { color: var(--muted); font-size: 14px; margin: 0 0 22px; }
+    .k-comprar { font-size: 18px; }
+    .k-comprar[disabled] { opacity: .6; cursor: progress; }
+    .k-medios { color: var(--muted); font-size: 13.5px; margin-top: 12px; }
+    .k-error { color: #ff8a8a; font-size: 14px; margin-top: 10px; min-height: 1em; }
+    .k-celu { position: relative; justify-self: center; width: min(330px, 80vw); aspect-ratio: 9 / 16; border-radius: 34px; overflow: hidden; border: 8px solid #1d2024; box-shadow: 0 40px 90px -30px #000, 0 0 0 1px #2a2e33; background: #000; }
+    .k-celu video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .k-sonido { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); background: #0f1113d9; color: #fff; border: 1px solid #ffffff30; border-radius: 99px; padding: 8px 14px; font: 600 13px "Space Grotesk", sans-serif; cursor: pointer; white-space: nowrap; }
+    .k-aviso { margin-top: 26px; border: 1px solid var(--linea); border-left: 4px solid var(--lima); background: #16191c; border-radius: 14px; padding: 16px 18px; font-size: 15px; line-height: 1.5; max-width: 600px; }
+    .k-aviso b { color: var(--lima); }
+    .k-estilos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .k-estilo { background: #16191c; border: 1px solid var(--linea); border-radius: 20px; overflow: hidden; cursor: pointer; }
+    .k-estilo .marco { position: relative; aspect-ratio: 9 / 16; background: #000; }
+    .k-estilo video, .k-estilo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .k-estilo .play { position: absolute; inset: auto 12px 12px auto; background: #0f1113cc; color: #fff; border-radius: 99px; padding: 6px 11px; font: 700 12px "Space Grotesk", sans-serif; }
+    .k-estilo .pie { padding: 12px 14px 15px; }
+    .k-estilo h3 { font-size: 15px; margin: 0 0 4px; }
+    .k-estilo p { color: var(--muted); font-size: 13.5px; margin: 0; }
+    .k-estilo.texto { display: flex; flex-direction: column; justify-content: center; padding: 22px; cursor: default; background: linear-gradient(160deg, #1b1f12, #16191c); }
+    .k-estilo.texto b { font-family: Unbounded, sans-serif; font-size: 40px; color: var(--lima); line-height: 1; }
+    .k-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .k-lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .k-lista li { position: relative; padding-left: 30px; line-height: 1.5; }
+    .k-lista li::before { content: "✓"; position: absolute; left: 0; top: 0; color: #0f1113; background: var(--lima); width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; font-size: 13px; font-weight: 800; }
+    .k-lista.no li::before { content: "✕"; background: #3a2a2e; color: #ff9aa5; }
+    .k-img { width: 100%; border-radius: 20px; border: 1px solid var(--linea); display: block; }
+    .k-pasos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: p; }
+    .k-paso { background: #16191c; border: 1px solid var(--linea); border-radius: 18px; padding: 20px; }
+    .k-paso::before { counter-increment: p; content: "0" counter(p); font-family: Unbounded, sans-serif; font-weight: 800; color: var(--lima); font-size: 22px; display: block; margin-bottom: 8px; }
+    .k-paso h3 { font-size: 16px; margin: 0 0 6px; }
+    .k-paso p { color: var(--muted); margin: 0; font-size: 14.5px; line-height: 1.5; }
+    .k-pagas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .k-pagas div { background: #16191c; border: 1px solid var(--linea); border-radius: 16px; padding: 18px; }
+    .k-pagas b { display: block; font-family: Unbounded, sans-serif; font-size: 15px; margin-bottom: 6px; }
+    .k-pagas span { color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .k-legales { color: var(--muted); font-size: 13px; margin-top: 18px; }
+    .k-legales a { color: var(--ink); }
+    .k-arrep { display: inline-block; margin-top: 8px; border: 1px solid var(--linea); border-radius: 10px; padding: 8px 12px; color: var(--ink); text-decoration: none; font-weight: 600; }
+    .k-recuperar { margin-top: 12px; }
+    .k-bf { position: relative; display: inline-flex; flex-direction: column; background: #000; border: 3px solid var(--lima); border-radius: 22px; padding: 16px 26px 14px; transform: rotate(-2deg); box-shadow: 0 0 0 6px #d1fe1722, 0 24px 60px -20px #d1fe1755; margin-bottom: 6px; }
+    .k-bf b { font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(40px, 6.4vw, 78px); line-height: .92; letter-spacing: -0.03em; color: #fff; }
+    .k-bf b span { color: var(--lima); }
+    .k-bf i { font-style: normal; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(13px, 1.3vw, 16px); color: #0f1113; background: var(--lima); align-self: flex-start; border-radius: 8px; padding: 5px 10px; margin-top: 10px; }
+    .k-bf .pct { position: absolute; right: -22px; top: -22px; width: 84px; height: 84px; border-radius: 50%; background: var(--lima); color: #0f1113; display: grid; place-items: center; font-family: Unbounded, sans-serif; font-weight: 900; font-size: 22px; transform: rotate(12deg); }
+    .k-franja { background: var(--lima); color: #0f1113; text-align: center; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 14px; padding: 9px 12px; letter-spacing: .02em; position: relative; z-index: 5; margin-top: 68px; }
+    .k-aprende { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .k-aprende div { position: relative; background: linear-gradient(170deg, #1b1f12, #16191c 55%); border: 1px solid #d1fe1733; border-radius: 20px; padding: 22px 20px 20px; }
+    .k-aprende .ico { font-size: 26px; display: block; margin-bottom: 10px; }
+    .k-aprende b { display: block; font-family: Unbounded, sans-serif; font-size: 16px; margin-bottom: 8px; }
+    .k-aprende span { color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+    .k-aprende-ej { margin-top: 22px; background: #0f1113; border: 1px solid var(--linea); border-radius: 16px; padding: 16px 18px; font-family: Consolas, monospace; font-size: 13.5px; line-height: 1.7; color: #cfd2d6; }
+    .k-aprende-ej em { color: var(--lima); font-style: normal; }
+    .k-nodevol { color: var(--muted); font-size: 13px; margin-top: 8px; }
+    .k-tuyo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .k-tuyo div { background: #16191c; border: 1px solid var(--linea); border-radius: 18px; padding: 20px; }
+    .k-tuyo b { display: block; font-family: Unbounded, sans-serif; font-size: 15px; margin-bottom: 8px; }
+    .k-tuyo span { color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+    .k-tuyo .pedido { margin-top: 10px; background: #0f1113; border-left: 3px solid var(--lima); border-radius: 8px; padding: 8px 10px; font-size: 13.5px; color: var(--ink); }
+    @media (max-width: 900px) {
+      .k-portada { padding-top: 92px; }
+      .k-portada .envolver, .k-dos { grid-template-columns: 1fr; }
+      .k-estilos { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .k-pasos, .k-pagas, .k-tuyo { grid-template-columns: 1fr; }
+      .k-aprende { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .k-franja { margin-top: 64px; font-size: 12.5px; }
+      .k-bf .pct { right: -10px; top: -26px; width: 70px; height: 70px; font-size: 18px; }
+    }
+  </style>
+</head>
+<body class="landing">
+  <header class="barra">
+    <div class="envolver">
+      <a class="logo" href="/"><img src="/logo.png" alt="ReelNext" width="40" height="40" />REELNEXT <span>KIT</span></a>
+      <a class="entrar" href="#comprar">Comprar</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="k-franja" data-oferta>🖤 BLACK FRIDAY EXTENDIDO · <span data-off2>41 %</span> OFF HASTA EL 10 DE ENERO</div>
+    <section class="k-portada" style="padding-top:48px">
+      <div class="envolver">
+        <div>
+          <div class="k-bf" data-oferta><b>BLACK<br><span>FRIDAY</span></b><i>Extendido hasta el 10 de enero</i><span class="pct" data-off3>-41%</span></div>
+          <h1>Hacé videos animados <span class="degrade">escribiéndole a Claude.</span></h1>
+          <p class="k-bajada">Un kit para tu computadora con 7 estilos de animación, Jack como personaje, voz con el tiempo exacto de cada palabra, música propia y el método paso a paso. Vos pedís y revisás; Claude escribe el código y arma el video.</p>
+          <div id="comprar">
+            <div class="k-precio"><span class="ahora" data-precio>$35.000</span><span class="antes" data-lista>$60.000</span><span class="off" data-off>-41 %</span></div>
+            <p class="k-nota-precio" data-nota>Precio de Black Friday hasta el 10/01 a las 23:59. Desde el 11/01 cuesta $60.000. Pago único.</p>
+            <button class="btn btn-luz btn-grande k-comprar" type="button" data-comprar>Comprar el kit</button>
+            <p class="k-error" data-error role="alert"></p>
+            <p class="k-medios">Pagás con Mercado Pago: tarjeta, dinero en cuenta o efectivo. Lo descargás apenas se aprueba el pago.</p>
+            <p class="k-nodevol">Es un producto digital: una vez descargado no tiene devolución. Antes de descargarlo podés arrepentirte dentro de los 10 días (<a href="/kit/terminos" style="color:var(--ink)">términos</a>).</p>
+          </div>
+          <div class="k-aviso"><b>Antes de comprar:</b> esto no es ReelNext Studio ni una app con botones. Es una carpeta que se usa con <b>Claude</b> en tu computadora. Para usarla necesitás Claude con un plan pago y, para la voz, ElevenLabs o tu propia voz grabada. Ninguno de los dos está incluido.</div>
+        </div>
+        <div class="k-celu" id="celu">
+          <video id="celu-video" muted loop playsinline preload="none" poster="/media/kit-personaje.jpg"></video>
+          <button class="k-sonido" id="celu-sonido" type="button">🔇 Tocá para escuchar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <div class="envolver">
+        <h2 class="titulo-seccion aparece">Siete estilos, <span class="degrade">cada uno con su video</span></h2>
+        <div class="k-estilos">
+          <article class="k-estilo aparece" data-v="graficos"><div class="marco"><img alt="" loading="lazy" src="/media/kit-graficos.jpg" /><span class="play">▶ Ver</span></div><div class="pie"><h3>Gráficos en movimiento</h3><p>Datos y cifras que cuentan solos.</p></div></article>
+          <article class="k-estilo aparece" data-v="personaje"><div class="marco"><img alt="" loading="lazy" src="/media/kit-personaje.jpg" /><span class="play">▶ Ver</span></div><div class="pie"><h3>Personaje que explica</h3><p>Jack cuenta cómo funciona algo.</p></div></article>
+          <article class="k-estilo aparece" data-v="pizarra"><div class="marco"><img alt="" loading="lazy" src="/media/kit-pizarra.jpg" /><span class="play">▶ Ver</span></div><div class="pie"><h3>Pizarra</h3><p>Todo se dibuja con marcador.</p></div></article>
+          <article class="k-estilo aparece" data-v="mapa"><div class="marco"><img alt="" loading="lazy" src="/media/kit-mapa.jpg" /><span class="play">▶ Ver</span></div><div class="pie"><h3>Mapa y línea de tiempo</h3><p>Historia y viajes, año por año.</p></div></article>
+          <article class="k-estilo aparece" data-v="historia"><div class="marco"><img alt="" loading="lazy" src="/media/kit-historia.jpg" /><span class="play">▶ Ver</span></div><div class="pie"><h3>Historia en escenas</h3><p>Anécdotas como historieta.</p></div></article>
+          <article class="k-estilo aparece" data-v="volumen"><div class="marco"><img alt="" loading="lazy" src="/media/kit-volumen.jpg" /><span class="play">▶ Ver</span></div><div class="pie"><h3>Personaje con volumen</h3><p>Luces y sombras, tipo película.</p></div></article>
+          <article class="k-estilo aparece" data-v="relato3d"><div class="marco"><img alt="" loading="lazy" src="/media/kit-relato3d.jpg" /><span class="play">▶ Ver</span></div><div class="pie"><h3>Relato con fondo 3D</h3><p>Objetos en 3D de verdad.</p></div></article>
+          <article class="k-estilo texto aparece"><b>7</b><p style="margin-top:12px">Todos en vertical para TikTok, Reels y Shorts, con voz, subtítulos palabra por palabra, música y efectos. Tocá cualquiera para verlo con sonido.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque" style="padding-top:0">
+      <div class="envolver">
+        <h2 class="titulo-seccion aparece">Así se hace un video</h2>
+        <div class="k-pasos">
+          <div class="k-paso aparece"><h3>Pedís el video</h3><p>Elegís un estilo, copiás su pedido y cambiás el tema.</p></div>
+          <div class="k-paso aparece"><h3>Aprobás guion y voz</h3><p>Claude investiga con fuentes, escribe el guion y te dice cuánto gasta la voz antes de generarla.</p></div>
+          <div class="k-paso aparece"><h3>Revisás el mosaico</h3><p>Ves todo el video en una sola imagen y pedís cambios con tus palabras. Es gratis y rápido.</p></div>
+          <div class="k-paso aparece"><h3>Recibís el video</h3><p>Un MP4 vertical listo para subir, y una copia liviana para mandar por WhatsApp.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque" style="padding-top:0">
+      <div class="envolver k-dos">
+        <div class="aparece">
+          <h2 class="titulo-seccion" style="text-align:left">Qué incluye</h2>
+          <ul class="k-lista">
+            <li><b>La carpeta del kit</b>, lista para abrir con Claude: los 7 estilos, las herramientas y los 7 videos de ejemplo con su código.</li>
+            <li><b>Jack</b>, el personaje de ReelNext, con 8 poses, 5 caras y versión con luces y sombras, <b>o tu propio personaje</b>: Claude lo crea con el mismo sistema. Y gente para tus historias.</li>
+            <li><b>Voz con tiempos exactos</b>: cada palabra aparece en pantalla justo cuando se dice. También funciona con tu propia voz.</li>
+            <li><b>3 músicas y 14 efectos propios</b>, para usar en videos comerciales sin nombrar a nadie.</li>
+            <li><b>Guía en PDF de 28 páginas</b>: instalación, el método en 8 pasos, una página por estilo y qué hacer si algo falla.</li>
+            <li><b>Memoria del kit</b>: anota tus correcciones y los errores resueltos, y Claude los respeta en cada video nuevo. También crea estilos propios además de los 7.</li>
+            <li><b>Un solo pago.</b> Hacés todos los videos que quieras.</li>
+          </ul>
+        </div>
+        <img class="k-img aparece" src="/media/kit-mosaico.jpg" alt="Mosaico de revisión: cuadros de todo un video en una sola imagen" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="bloque" style="padding-top:0">
+      <div class="envolver k-dos">
+        <img class="k-img aparece" src="/media/kit-jack-hoja.jpg" alt="Jack con sus poses y caras" loading="lazy" />
+        <div class="aparece">
+          <h2 class="titulo-seccion" style="text-align:left">Jack, listo para actuar</h2>
+          <p class="k-bajada">Señala, se sorprende, se encoge, piensa, saluda. Mueve la boca solo cuando suena la voz, parpadea y respira. Le pedís «cuando dice tal palabra, que señale» y lo hace en ese instante.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque" style="padding-top:0">
+      <div class="envolver">
+        <h2 class="titulo-seccion aparece">Usá a Jack… <span class="degrade">o hacé tu propio personaje</span></h2>
+        <div class="k-tuyo">
+          <div class="aparece"><b>Cambiale lo que quieras</b><span>Ropa, colores, peinado, accesorios. Se lo pedís a Claude con tus palabras y queda así en todos tus videos.</span><div class="pedido">«Ponele a Jack una gorra roja y un buzo verde.»</div></div>
+          <div class="aparece"><b>Creá tu personaje</b><span>Tu mascota, tu marca o vos en dibujo. Claude lo arma con el mismo sistema de Jack: poses, caras y boca que se mueve con la voz.</span><div class="pedido">«Creá una mascota para mi panadería: un croissant con anteojos.»</div></div>
+          <div class="aparece"><b>Que sea tu marca</b><span>Un personaje que la gente reconoce video a video. Lo usás en los 7 estilos y no se parece al de nadie más.</span><div class="pedido">«Usá mi personaje en vez de Jack en este video.»</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque" style="padding-top:0">
+      <div class="envolver">
+        <h2 class="titulo-seccion aparece">Un kit que <span class="degrade">se hace tuyo</span></h2>
+        <p class="k-bajada aparece" style="margin:-8px auto 26px; text-align:center">Los 7 estilos y Jack son el punto de partida. Con cada video, el kit se parece más a vos.</p>
+        <div class="k-aprende">
+          <div class="aparece"><span class="ico">🎭</span><b>Tu personaje</b><span>Cambiás a Jack o Claude crea uno nuevo: tu mascota, tu marca o vos en dibujo, con poses, caras y voz.</span></div>
+          <div class="aparece"><span class="ico">🎨</span><b>Tus estilos</b><span>¿Querés papel recortado, neón o historieta en blanco y negro? Claude te propone cómo se vería, lo prueba y lo suma como un estilo más.</span></div>
+          <div class="aparece"><span class="ico">✍️</span><b>Aprende de cada cambio</b><span>Lo que le corregís una vez queda anotado en el kit. En el próximo video ya lo hace así, sin que se lo repitas.</span></div>
+          <div class="aparece"><span class="ico">🛠️</span><b>Aprende de cada error</b><span>Si algo falla y se arregla, queda escrito qué pasó y cómo evitarlo. El mismo error no vuelve.</span></div>
+        </div>
+        <div class="k-aprende-ej aparece"><em>## Correcciones</em><br>· Los números grandes, siempre en lima y con rebote.<br>· Cerrar cada video con una pregunta concreta.<br><em>## Errores resueltos</em><br>· La voz leía «15%» como «quince porciento»: escribir «quince por ciento».<br><span style="color:var(--muted)">↑ Así se ve el archivo donde el kit anota lo que aprende de vos.</span></div>
+      </div>
+    </section>
+
+    <section class="bloque" style="padding-top:0">
+      <div class="envolver k-dos" style="align-items:start">
+        <div class="aparece">
+          <h2 class="titulo-seccion" style="text-align:left">Es para vos si…</h2>
+          <ul class="k-lista">
+            <li>Querés publicar videos animados sin dibujar, grabarte ni editar.</li>
+            <li>Tenés una computadora Windows o Mac con 8 GB de memoria o más.</li>
+            <li>Te animás a seguir una guía y a escribirle a una inteligencia artificial.</li>
+            <li>Tenés un canal, un negocio o clases y querés explicar cosas en 30 segundos.</li>
+          </ul>
+        </div>
+        <div class="aparece">
+          <h2 class="titulo-seccion" style="text-align:left">No es para vos si…</h2>
+          <ul class="k-lista no">
+            <li>Querés hacerlo todo desde el celular.</li>
+            <li>No querés pagar ninguna herramienta aparte.</li>
+            <li>Buscás video realista con personas filmadas: esto es animación.</li>
+            <li>Querés apretar un botón y no revisar nada. Para eso está <a href="/">ReelNext Studio</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque" style="padding-top:0">
+      <div class="envolver">
+        <h2 class="titulo-seccion aparece">Lo que se paga aparte</h2>
+        <div class="k-pagas">
+          <div class="aparece"><b>Claude</b><span>Con un plan pago que incluya el modo Code. Lo cobra Anthropic, por mes. Es quien escribe el código de cada video.</span></div>
+          <div class="aparece"><b>ElevenLabs (opcional)</b><span>Para la voz. Tiene plan gratis para practicar; para uso comercial hace falta uno pago. O grabás tu voz.</span></div>
+          <div class="aparece"><b>Remotion (solo empresas)</b><span>El kit está hecho con Remotion: gratis para personas y equipos de hasta 3. Empresas más grandes necesitan su licencia.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque" style="padding-top:0">
+      <div class="envolver">
+        <h2 class="titulo-seccion aparece">Preguntas</h2>
+        <div class="preguntas">
+          <details class="aparece"><summary>¿Necesito saber programar?</summary><p>No. Claude escribe todo el código. Vos le decís qué video querés, revisás el guion, la voz y el mosaico, y das el OK.</p></details>
+          <details class="aparece"><summary>¿Es lo mismo que ReelNext Studio?</summary><p>No. ReelNext Studio es una plataforma en reelnext.io donde escribís un tema y el video sale hecho, sin computadora ni código. El kit es una carpeta para hacer tus propios videos animados con Claude, a tu manera.</p></details>
+          <details class="aparece"><summary>¿Cómo lo recibo?</summary><p>Apenas Mercado Pago aprueba el pago, se abre la página de descarga con la carpeta del kit (.zip) y la guía en PDF. Guardá esa dirección: sirve para volver a bajarlos.</p></details>
+          <details class="aparece"><summary>¿Puedo vender los videos que haga?</summary><p>Sí. Los videos son tuyos y la música y los efectos del kit se pueden usar en videos comerciales. Lo que no se puede es revender el kit.</p></details>
+          <details class="aparece"><summary>¿Funciona en Mac y en Windows?</summary><p>Sí, en los dos, con 8 GB de memoria o más. En el celular no.</p></details>
+          <details class="aparece"><summary>¿Cuánto tarda un video?</summary><p>Depende del estilo y de cuántos cambios pidas. Armar el archivo final tarda de 2 a 6 minutos en una computadora común; el estilo 3D, algo más.</p></details>
+          <details class="aparece"><summary>Perdí el link de descarga</summary><p>Escribí el número de operación de Mercado Pago y el correo de tu cuenta de Mercado Pago, y volvés a la página de descarga.</p>
+            <form class="k-recuperar" id="recuperar"><input name="operacion" inputmode="numeric" placeholder="Número de operación" required style="padding:10px;border-radius:10px;border:1px solid var(--linea);background:#0f1113;color:var(--ink);margin:4px 6px 4px 0" /><input name="email" type="email" placeholder="Correo de Mercado Pago" required style="padding:10px;border-radius:10px;border:1px solid var(--linea);background:#0f1113;color:var(--ink);margin:4px 6px 4px 0" /><button class="btn" type="submit" style="margin-top:4px">Recuperar</button><p class="k-error" id="recuperar-error"></p></form></details>
+          <details class="aparece"><summary>¿Puedo usar mi propio personaje?</summary><p>Sí. Le pedís a Claude que cambie a Jack (ropa, colores, accesorios) o que cree uno nuevo, por ejemplo la mascota de tu marca. Queda con poses, caras y boca que se mueve con la voz, y lo usás en todos los estilos.</p></details>
+          <details class="aparece"><summary>¿Puedo crear mis propios estilos?</summary><p>Sí. Le contás a Claude cómo te imaginás el estilo, te propone cómo se vería, hace un video de prueba y, con tu OK, queda guardado como uno más, con su ficha y su pedido.</p></details>
+          <details class="aparece"><summary>¿Tengo que repetirle lo mismo en cada video?</summary><p>No. Cada corrección que sirva para los próximos videos y cada error que se resuelva quedan anotados en un archivo del kit que Claude lee antes de empezar. Cuantos más videos hacés, menos tenés que corregir.</p></details>
+          <details class="aparece"><summary>¿Y si me arrepiento?</summary><p>Si todavía no descargaste el kit, podés arrepentirte dentro de los 10 días con el <a href="/kit/arrepentimiento">botón de arrepentimiento</a> y te devolvemos el pago. Por ser un producto digital, una vez descargado no tiene devolución. Detalle en los <a href="/kit/terminos">términos del kit</a>.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cierre">
+      <div class="envolver">
+        <h2 class="aparece">Tu primer video animado, <span class="degrade">hoy</span>.</h2>
+        <p class="regalo aparece" data-oferta>🖤 <b>Black Friday extendido:</b> <b data-precio>$35.000</b> hasta el 10 de enero. Un solo pago.</p>
+        <button class="btn btn-luz btn-grande k-comprar aparece" type="button" data-comprar>Comprar el kit</button>
+        <p class="k-error" data-error role="alert"></p>
+        <p class="k-legales">Al comprar aceptás los <a href="/kit/terminos">términos del kit</a>. <a class="k-arrep" href="/kit/arrepentimiento">Botón de arrepentimiento</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="envolver">
+      <span>ReelNext © 2026 · Kit hecho con Remotion</span>
+      <nav aria-label="Legales">
+        <a href="/kit/terminos">Términos del kit</a>
+        <a href="/kit/arrepentimiento">Botón de arrepentimiento</a>
+        <a href="/privacy.html">Privacidad</a>
+        <a href="mailto:soporte@reelnext.io">Contacto</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Recorrido de cada visita en el píxel de Meta: cuánto baja, cuánto se queda, qué mira, qué pregunta abre y si toca comprar.
+      var ev = function (nombre, datos) { try { if (window.fbq) fbq("trackCustom", nombre, datos || {}); } catch (e) {} };
+      var hechos = {};
+      var una = function (clave, nombre, datos) { if (hechos[clave]) return; hechos[clave] = 1; ev(nombre, datos); };
+      addEventListener("scroll", function () {
+        var p = (scrollY + innerHeight) / document.documentElement.scrollHeight * 100;
+        [25, 50, 75, 100].forEach(function (m) { if (p >= m - 1) una("s" + m, "KitScroll", { porcentaje: m }); });
+      }, { passive: true });
+      [15, 30, 60, 120].forEach(function (seg) { setTimeout(function () { if (!document.hidden) ev("KitTiempo", { segundos: seg }); }, seg * 1000); });
+      var secciones = { comprar: "precio", "k-estilos": "estilos", "k-aprende": "se hace tuyo", "k-tuyo": "personaje propio", "preguntas": "preguntas", "cierre": "cierre" };
+      var vista = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { una("v" + e.target.dataset.seccion, "KitVioSeccion", { seccion: e.target.dataset.seccion }); vista.unobserve(e.target); } });
+      }, { threshold: 0.4 });
+      Object.keys(secciones).forEach(function (k) { var el = document.getElementById(k) || document.querySelector("." + k); if (el) { el.dataset.seccion = secciones[k]; vista.observe(el); } });
+      document.querySelectorAll("details summary").forEach(function (sm) { sm.addEventListener("click", function () { una("q" + sm.textContent, "KitPregunta", { pregunta: sm.textContent.slice(0, 60) }); }); });
+      var pesos = function (n) { return "$" + Number(n).toLocaleString("es-AR"); };
+      // Precio real, el que informa el servidor (después del 10/01 deja de mostrar la oferta).
+      fetch("/api/kit/precio").then(function (r) { return r.json(); }).then(function (p) {
+        document.querySelectorAll("[data-precio]").forEach(function (e) { e.textContent = pesos(p.precio); });
+        if (!p.enOferta) {
+          document.querySelectorAll("[data-lista],[data-off]").forEach(function (e) { e.hidden = true; });
+          document.querySelectorAll("[data-nota]").forEach(function (e) { e.textContent = "Pago único."; });
+          document.querySelectorAll("[data-oferta]").forEach(function (e) { e.hidden = true; });
+        } else {
+          document.querySelectorAll("[data-lista]").forEach(function (e) { e.textContent = pesos(p.lista); });
+          document.querySelectorAll("[data-off]").forEach(function (e) { e.textContent = "-" + p.descuento + " %"; });
+          document.querySelectorAll("[data-off2]").forEach(function (e) { e.textContent = p.descuento + " %"; });
+          document.querySelectorAll("[data-off3]").forEach(function (e) { e.textContent = "-" + p.descuento + "%"; });
+        }
+      }).catch(function () {});
+
+      // Comprar: el servidor crea el pago en Mercado Pago y devuelve adónde ir.
+      document.querySelectorAll("[data-comprar]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var err = b.parentElement.querySelector("[data-error]");
+          if (err) err.textContent = "";
+          b.disabled = true;
+          var texto = b.textContent;
+          b.textContent = "Abriendo Mercado Pago…";
+          try { if (window.fbq) fbq("track", "InitiateCheckout", { content_ids: ["kit-reelnext"], content_type: "product", currency: "ARS", lugar: b.closest(".cierre") ? "cierre" : "portada" }); } catch (e) {}
+          fetch("/api/kit/pagar", { method: "POST", headers: { "X-Requested-With": "fetch" } })
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              if (d.url) { location.href = d.url; return; }
+              throw new Error(d.error || "No se pudo abrir el pago.");
+            })
+            .catch(function (e) { if (err) err.textContent = e.message; b.disabled = false; b.textContent = texto; });
+        });
+      });
+      if (/[?&]pago=fallo/.test(location.search)) document.querySelectorAll("[data-error]")[0].textContent = "El pago no se completó. Podés intentarlo de nuevo.";
+
+      // Recuperar el link de descarga
+      var rec = document.getElementById("recuperar");
+      rec.addEventListener("submit", function (evt) {
+        evt.preventDefault();
+        ev("KitRecuperarLink");
+        var e = document.getElementById("recuperar-error");
+        e.textContent = "Buscando…";
+        fetch("/api/kit/recuperar", { method: "POST", headers: { "X-Requested-With": "fetch", "Content-Type": "application/json" }, body: JSON.stringify({ operacion: rec.operacion.value, email: rec.email.value }) })
+          .then(function (r) { return r.json(); })
+          .then(function (d) { if (d.url) location.href = d.url; else e.textContent = d.error || "No se encontró."; })
+          .catch(function () { e.textContent = "No se pudo consultar. Probá de nuevo."; });
+      });
+
+      // El celular de la portada: arranca mudo y suena al tocarlo.
+      var v = document.getElementById("celu-video");
+      var boton = document.getElementById("celu-sonido");
+      var celu = document.getElementById("celu");
+      new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { if (!v.src) v.src = "/media/kit-personaje.mp4"; v.play().catch(function () {}); }
+        else { v.pause(); }
+      }, { threshold: 0.3 }).observe(celu);
+      function pintar() { boton.textContent = v.muted ? "🔇 Tocá para escuchar" : "🔊 Tocá para silenciar"; }
+      celu.addEventListener("click", function () { if (!v.src) v.src = "/media/kit-personaje.mp4"; v.muted = !v.muted; v.play().catch(function () {}); pintar(); if (!v.muted) una("celu", "KitVerVideo", { video: "portada" }); });
+
+      // Los 7 estilos: al tocar uno, se reproduce con sonido (y los demás se callan).
+      document.querySelectorAll(".k-estilo[data-v]").forEach(function (art) {
+        art.addEventListener("click", function () {
+          var marco = art.querySelector(".marco");
+          var vid = marco.querySelector("video");
+          document.querySelectorAll(".k-estilo video").forEach(function (o) { if (o !== vid) { o.pause(); o.muted = true; } });
+          if (!v.muted) { v.muted = true; pintar(); }
+          if (!vid) {
+            vid = document.createElement("video");
+            vid.src = "/media/kit-" + art.dataset.v + ".mp4";
+            vid.poster = "/media/kit-" + art.dataset.v + ".jpg";
+            vid.playsInline = true;
+            vid.loop = true;
+            marco.replaceChildren(vid);
+          }
+          if (vid.paused) { vid.muted = false; vid.play().catch(function () {}); una("e" + art.dataset.v, "KitVerVideo", { video: art.dataset.v }); } else vid.pause();
+        });
+      });
+
+      // Secciones que se asientan al bajar
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var hermanos = [].filter.call(e.target.parentElement.children, function (x) { return x.classList.contains("aparece"); });
+          e.target.style.transitionDelay = Math.max(0, hermanos.indexOf(e.target)) * 80 + "ms";
+          e.target.classList.add("visto");
+          io.unobserve(e.target);
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".aparece").forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>
