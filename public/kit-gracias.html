@@ -25,14 +25,17 @@
     .caja { width: 100%; max-width: 580px; background: #16191c; border: 1px solid var(--linea); border-radius: 28px; padding: 34px 28px; }
     .caja h1 { font-size: clamp(26px, 6vw, 36px); line-height: 1.08; margin: 14px 0 12px; }
     .caja p { color: var(--muted); line-height: 1.55; }
-    .bajar { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; margin-top: 12px; padding: 16px 20px; border-radius: 18px; background: #0f1113; border: 1px solid var(--linea); color: var(--ink); font-weight: 700; }
-    .bajar.principal { background: var(--lima); color: #0f1113; border-color: var(--lima); }
-    .bajar small { display: block; font-weight: 500; opacity: .75; font-size: 13.5px; }
+    .k-bajar { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; margin-top: 12px; padding: 16px 20px; border-radius: 18px; background: #0f1113; border: 1px solid var(--linea); color: var(--ink); font-weight: 700; }
+    .k-bajar.principal { background: var(--lima); color: #0f1113; border-color: var(--lima); }
+    .k-bajar small { display: block; font-weight: 500; opacity: .75; font-size: 13.5px; }
     .nota { margin-top: 20px; background: #0f1113; border-left: 4px solid var(--lima); border-radius: 12px; padding: 14px 16px; font-size: 14.5px; color: var(--ink); }
     .gira { width: 34px; height: 34px; border-radius: 99px; border: 4px solid var(--linea); border-top-color: var(--lima); animation: g 1s linear infinite; margin: 8px 0 14px; }
     @keyframes g { to { transform: rotate(360deg); } }
     [hidden] { display: none !important; }
-    .pasos { color: var(--ink); line-height: 1.6; padding-left: 20px; }
+    .k-quedan { font-size: 13px; color: var(--muted); margin: 6px 4px 0; }
+    .k-bajar.agotado { opacity: .45; pointer-events: none; }
+    .k-tope { margin-top: 14px; background: #2a1d10; border-left: 4px solid var(--naranja, #fb923c); border-radius: 12px; padding: 12px 14px; font-size: 14px; color: var(--ink); }
+    .k-primeros { color: var(--ink); line-height: 1.6; padding-left: 20px; }
   </style>
 </head>
 <body class="landing">
@@ -49,29 +52,32 @@
       <h1>¡Listo! Tu kit es tuyo.</h1>
       <p>Bajá los dos archivos y empezá por la guía: te lleva paso a paso desde la instalación.</p>
       <p style="font-size:13.5px">Es un producto digital: al descargarlo, la compra ya no tiene devolución (<a href="/kit/terminos" style="color:var(--ink)">términos</a>).</p>
-      <a class="bajar principal" id="b-kit" href="#"><span>Bajar el kit<small>Carpeta comprimida (.zip)</small></span><span aria-hidden="true">↓</span></a>
-      <a class="bajar" id="b-guia" href="#"><span>Bajar la guía<small>PDF, 28 páginas</small></span><span aria-hidden="true">↓</span></a>
-      <div class="nota"><b>Guardá la dirección de esta página</b> (o el número de operación de Mercado Pago): te sirve para volver a bajar los archivos.</div>
+      <a class="k-bajar principal" id="b-kit" href="#"><span>Bajar el kit<small>Carpeta comprimida (.zip)</small></span><span aria-hidden="true">↓</span></a>
+      <p class="k-quedan" id="q-kit"></p>
+      <a class="k-bajar" id="b-guia" href="#"><span>Bajar la guía<small>PDF, 28 páginas</small></span><span aria-hidden="true">↓</span></a>
+      <p class="k-quedan" id="q-guia"></p>
+      <div class="k-tope" id="tope" hidden></div>
+      <div class="nota"><b>Guardá la dirección de esta página</b> (o el número de operación de Mercado Pago): te sirve para volver a bajarlos. Cada archivo se puede descargar hasta 3 veces.</div>
       <p style="margin-top:18px"><b style="color:var(--ink)">Primeros pasos:</b></p>
-      <ol class="pasos"><li>Descomprimí el .zip en Documentos.</li><li>Abrí la carpeta <b>reelnext-kit</b> con Claude, en el modo Code.</li><li>Escribile: «Instalá lo que hace falta para usar este kit».</li></ol>
+      <ol class="k-primeros"><li>Descomprimí el .zip en Documentos.</li><li>Abrí la carpeta <b>reelnext-kit</b> con Claude, en el modo Code.</li><li>Escribile: «Instalá lo que hace falta para usar este kit».</li></ol>
     </div>
 
     <div id="pendiente" hidden>
       <h1>Tu pago se está acreditando.</h1>
       <p>Pasa con algunos medios de pago, como el efectivo. Cuando Mercado Pago lo apruebe, esta misma página te va a mostrar la descarga.</p>
-      <a class="bajar principal" id="ticket" href="#" target="_blank" rel="noopener" hidden><span>Ver el cupón para pagar<small>Rapipago o Pago Fácil</small></span><span aria-hidden="true">↗</span></a>
-      <a class="bajar" href="" onclick="location.reload();return false"><span>Volver a revisar</span><span aria-hidden="true">↻</span></a>
+      <a class="k-bajar principal" id="ticket" href="#" target="_blank" rel="noopener" hidden><span>Ver el cupón para pagar<small>Rapipago o Pago Fácil</small></span><span aria-hidden="true">↗</span></a>
+      <a class="k-bajar" href="" onclick="location.reload();return false"><span>Volver a revisar</span><span aria-hidden="true">↻</span></a>
       <div class="nota"><b>Guardá la dirección de esta página</b> para volver más tarde.</div>
     </div>
 
     <div id="no" hidden>
       <h1>No encontramos un pago aprobado.</h1>
       <p id="no-texto">Si pagaste y ves este mensaje, esperá un minuto y tocá «Volver a revisar».</p>
-      <a class="bajar" href="" onclick="location.reload();return false"><span>Volver a revisar</span><span aria-hidden="true">↻</span></a>
+      <a class="k-bajar" href="" onclick="location.reload();return false"><span>Volver a revisar</span><span aria-hidden="true">↻</span></a>
       <p style="margin-top:16px"><a href="/kit" style="color:var(--ink)">Volver a la página del kit</a></p>
     </div>
 
-    <p style="margin-top:24px;font-size:14px">¿Algún problema? Escribinos a <a href="mailto:soporte@reelnext.io" style="color:var(--ink)">soporte@reelnext.io</a> con tu número de operación. · <a href="/kit/arrepentimiento" style="color:var(--ink)">Botón de arrepentimiento</a></p>
+    <p style="margin-top:24px;font-size:14px">¿Algún problema? Escribinos a <a href="mailto:soporte@reelnext.io" style="color:var(--ink)">soporte@reelnext.io</a> con tu número de operación.</p>
   </main>
   <script>
     (function () {
@@ -92,6 +98,21 @@
             if (d.estado === "aprobado") {
               document.getElementById("b-kit").href = d.links.kit;
               document.getElementById("b-guia").href = d.links.guia;
+              // Cambio 279: cada archivo se puede bajar hasta 3 veces por compra.
+              var r = d.restantes || {};
+              [["kit", "el kit"], ["guia", "la guía"]].forEach(function (x) {
+                var n = Number(r[x[0]]);
+                if (!isFinite(n)) return;
+                var p = document.getElementById("q-" + x[0]);
+                p.textContent = n > 0 ? "Te " + (n === 1 ? "queda 1 descarga" : "quedan " + n + " descargas") + " de " + x[1] + "." : "Ya bajaste " + x[1] + " " + (d.tope || 3) + " veces.";
+                if (n <= 0) document.getElementById("b-" + x[0]).classList.add("agotado");
+              });
+              var tope = q.get("tope");
+              if (tope === "kit" || tope === "guia" || Number(r.kit) <= 0 || Number(r.guia) <= 0) {
+                var t = document.getElementById("tope");
+                t.innerHTML = "Llegaste al máximo de descargas" + (tope === "guia" ? " de la guía" : tope === "kit" ? " del kit" : "") + ". Si necesitás bajarlo otra vez (por ejemplo, porque se cortó la descarga), escribinos a <b>soporte@reelnext.io</b> con tu número de operación y te lo habilitamos.";
+                t.hidden = false;
+              }
               try {
                 var k = "kit-compra-" + pago;
                 if (window.fbq && !localStorage.getItem(k)) {

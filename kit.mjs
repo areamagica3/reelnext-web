@@ -8,13 +8,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import express from "express";
-import { esReferenciaDelKit, evaluarPago, firmaValida, firmar, limitador, nuevaReferencia, precioActual, codigoArrepentimiento, validarArrepentimiento } from "./kit-logica.mjs";
+import crypto from "node:crypto";
+import { PRECIOS, esReferenciaDelKit, evaluarPago, firmaValida, firmar, limitador, nuevaReferencia, precioActual as precioCon, codigoArrepentimiento, validarArrepentimiento, validarPrecios } from "./kit-logica.mjs";
 
 const ARCHIVOS = {
   kit: { nombre: "kit-reelnext.zip", tipo: "application/zip" },
   guia: { nombre: "Kit-ReelNext-Guia.pdf", tipo: "application/pdf" },
 };
-const MAX_DESCARGAS = 30; // por compra, entre los dos archivos
+// Cambio 279: 3 descargas de cada archivo por compra (para que un link pasado no sirva para muchos). Soporte puede habilitar más.
+export const MAX_POR_ARCHIVO = 3;
+const COLUMNA = { kit: "bajadas_kit", guia: "bajadas_guia" };
 
 export function montarKit(app, { db, dataDir, baseUrl, secreto }) {
   const env = (n) => String(process.env[n] || "").trim();
@@ -31,11 +34,34 @@ export function montarKit(app, { db, dataDir, baseUrl, secreto }) {
       pago TEXT PRIMARY KEY, ref TEXT NOT NULL, monto REAL NOT NULL, email TEXT NOT NULL DEFAULT '', estado TEXT NOT NULL,
       descargas INTEGER NOT NULL DEFAULT 0, primera_descarga INTEGER, creado INTEGER NOT NULL, actualizado INTEGER NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS kit_ajustes (clave TEXT PRIMARY KEY, valor TEXT NOT NULL, actualizado INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS kit_arrepentimientos (
       codigo TEXT PRIMARY KEY, nombre TEXT NOT NULL, email TEXT NOT NULL, operacion TEXT NOT NULL, motivo TEXT NOT NULL DEFAULT '',
       descargo INTEGER NOT NULL DEFAULT 0, creado INTEGER NOT NULL
     );
   `);
+
+  // Precios: los que se cargaron desde Administración → Cobros del estudio; si no hay, los de kit-logica.mjs.
+  const precios = () => {
+    const fila = db.prepare("SELECT valor FROM kit_ajustes WHERE clave = ?").get("precios");
+    if (!fila) return PRECIOS;
+    try {
+      return { ...PRECIOS, ...JSON.parse(fila.valor) };
+    } catch {
+      return PRECIOS;
+    }
+  };
+  const precioActual = () => precioCon(Date.now(), precios());
+
+  // Cambio 278: marca de «mail con el link ya enviado» (lo manda el estudio). Columna nueva en bases viejas.
+  for (const col of ["mail_enviado INTEGER", "bajadas_kit INTEGER NOT NULL DEFAULT 0", "bajadas_guia INTEGER NOT NULL DEFAULT 0"]) {
+    try {
+      db.exec(`ALTER TABLE kit_compras ADD COLUMN ${col}`);
+    } catch {
+      /* ya existe */
+    }
+  }
+  const restantes = (c) => ({ kit: Math.max(0, MAX_POR_ARCHIVO - Number(c?.bajadas_kit || 0)), guia: Math.max(0, MAX_POR_ARCHIVO - Number(c?.bajadas_guia || 0)) });
 
   async function mp(method, ruta, body) {
     const r = await fetch(api() + ruta, {
@@ -122,7 +148,10 @@ export function montarKit(app, { db, dataDir, baseUrl, secreto }) {
       const ref = String(req.query.ref || "");
       const { estado, ticket } = await revisar(pago, ref);
       const fuera = { estado };
-      if (estado === "aprobado") Object.assign(fuera, { links: links(pago, ref), monto: db.prepare("SELECT monto FROM kit_compras WHERE pago = ?").get(pago)?.monto });
+      if (estado === "aprobado") {
+        const c = db.prepare("SELECT monto, bajadas_kit, bajadas_guia FROM kit_compras WHERE pago = ?").get(pago);
+        Object.assign(fuera, { links: links(pago, ref), monto: c?.monto, restantes: restantes(c), tope: MAX_POR_ARCHIVO });
+      }
       if (estado === "pendiente" && /^https:\/\/([a-z0-9-]+\.)*mercadopago\.com(\.ar)?\//.test(ticket)) fuera.ticket = ticket;
       res.json(fuera);
     } catch {
@@ -148,8 +177,8 @@ export function montarKit(app, { db, dataDir, baseUrl, secreto }) {
       compra = db.prepare("SELECT * FROM kit_compras WHERE pago = ?").get(pago);
     }
     if (!compra || compra.estado !== "aprobado" || compra.ref !== ref) return res.redirect(302, volver);
-    if (compra.descargas >= MAX_DESCARGAS) return res.status(429).send("Esta compra ya llegó al tope de descargas. Escribinos a soporte@reelnext.io y te ayudamos.");
-    db.prepare("UPDATE kit_compras SET descargas = descargas + 1, primera_descarga = COALESCE(primera_descarga, ?) WHERE pago = ?").run(Date.now(), pago);
+    if (Number(compra[COLUMNA[f]] || 0) >= MAX_POR_ARCHIVO) return res.redirect(302, `${volver}&tope=${f}`);
+    db.prepare(`UPDATE kit_compras SET descargas = descargas + 1, ${COLUMNA[f]} = ${COLUMNA[f]} + 1, primera_descarga = COALESCE(primera_descarga, ?) WHERE pago = ?`).run(Date.now(), pago);
     res.setHeader("Cache-Control", "private, no-store");
     res.download(archivo(f), ARCHIVOS[f].nombre, { headers: { "Content-Type": ARCHIVOS[f].tipo } });
   });
@@ -200,5 +229,56 @@ export function montarKit(app, { db, dataDir, baseUrl, secreto }) {
     );
     console.log(`🧰 Pedido de arrepentimiento ${codigo} (operación ${v.datos.operacion})`);
     res.json({ codigo });
+  });
+
+  // ---- Administración (la usa el estudio: Cobros, Ventas e Intentos de pago). Clave compartida KIT_ADMIN_KEY. ----
+  const claveAdmin = () => env("KIT_ADMIN_KEY");
+  const esAdmin = (req) => {
+    const k = claveAdmin();
+    const dada = String(req.get("X-Kit-Admin") || "");
+    return k.length >= 32 && dada.length === k.length && crypto.timingSafeEqual(Buffer.from(dada), Buffer.from(k));
+  };
+  const soloAdmin = (req, res, next) => (esAdmin(req) ? next() : res.status(404).json({ error: "No encontrado." }));
+
+  app.get("/api/kit/admin/resumen", soloAdmin, (_req, res) => {
+    const compras = db.prepare("SELECT * FROM kit_compras ORDER BY creado DESC LIMIT 2000").all();
+    const porRef = new Map(compras.map((c) => [c.ref, c]));
+    const intentos = db
+      .prepare("SELECT * FROM kit_intentos ORDER BY creado DESC LIMIT 2000")
+      .all()
+      .filter((i) => porRef.get(i.ref)?.estado !== "aprobado" && porRef.get(i.ref)?.estado !== "devuelto")
+      .map((i) => {
+        const c = porRef.get(i.ref);
+        return { ref: i.ref, monto: i.monto, creado: i.creado, estado: c ? c.estado : "sin pagar", pago: c?.pago || "", email: c?.email || "" };
+      });
+    const ventas = compras
+      .filter((c) => c.estado === "aprobado" || c.estado === "devuelto")
+      .map((c) => ({ pago: c.pago, email: c.email, monto: c.monto, estado: c.estado, descargas: c.descargas, bajadasKit: c.bajadas_kit || 0, bajadasGuia: c.bajadas_guia || 0, tope: MAX_POR_ARCHIVO, primeraDescarga: c.primera_descarga, creado: c.creado, mailEnviado: c.mail_enviado || 0, link: `${baseUrl}/kit/gracias?payment_id=${encodeURIComponent(c.pago)}&external_reference=${encodeURIComponent(c.ref)}` }));
+    const arrepentimientos = db.prepare("SELECT codigo, nombre, email, operacion, motivo, descargo, creado FROM kit_arrepentimientos ORDER BY creado DESC LIMIT 500").all();
+    res.json({ precios: precioActual(), ventas, intentos, arrepentimientos, disponible: disponible() });
+  });
+
+  // El estudio avisa que ya le mandó al comprador el mail con su link (así no se manda dos veces).
+  app.post("/api/kit/admin/mail-enviado", soloAdmin, json, (req, res) => {
+    const pago = String(req.body?.pago || "");
+    const r = db.prepare("UPDATE kit_compras SET mail_enviado = ? WHERE pago = ? AND mail_enviado IS NULL").run(Date.now(), pago);
+    res.json({ ok: true, marcado: Number(r.changes) > 0 });
+  });
+
+  // Soporte: habilitar otra vez las descargas de una compra (vuelve a 3 de cada archivo).
+  app.post("/api/kit/admin/descargas", soloAdmin, json, (req, res) => {
+    const pago = String(req.body?.pago || "");
+    const r = db.prepare("UPDATE kit_compras SET bajadas_kit = 0, bajadas_guia = 0 WHERE pago = ?").run(pago);
+    if (!Number(r.changes)) return res.status(404).json({ error: "No encontré esa compra." });
+    console.log(`🧰 Descargas habilitadas de nuevo (operación ${pago})`);
+    res.json({ ok: true });
+  });
+
+  app.post("/api/kit/admin/precios", soloAdmin, json, (req, res) => {
+    const v = validarPrecios(req.body || {});
+    if (!v.ok) return res.status(400).json({ error: v.error });
+    db.prepare("INSERT INTO kit_ajustes (clave, valor, actualizado) VALUES (?, ?, ?) ON CONFLICT(clave) DO UPDATE SET valor = excluded.valor, actualizado = excluded.actualizado").run("precios", JSON.stringify(v.precios), Date.now());
+    console.log(`🧰 Precios del kit: ${v.precios.lanzamiento} (antes ${v.precios.lista})`);
+    res.json({ precios: precioActual() });
   });
 }

@@ -62,3 +62,17 @@ test("limitador: corta al pasar el tope dentro de la ventana", () => {
   assert.ok(ok("ip", 1500));
   assert.ok(ok("otra", 20));
 });
+
+import { validarPrecios } from "./kit-logica.mjs";
+test("precios del administrador: el que se cobra no puede superar al de antes", () => {
+  assert.deepEqual(validarPrecios({ lanzamiento: "35000", lista: 60000 }), { ok: true, precios: { lanzamiento: 35000, lista: 60000 } });
+  assert.equal(validarPrecios({ lanzamiento: 70000, lista: 60000 }).ok, false);
+  assert.equal(validarPrecios({ lanzamiento: 10, lista: 60000 }).ok, false);
+  assert.equal(validarPrecios({}).ok, false);
+  // sin diferencia de precio no hay oferta (ni porcentaje)
+  const p = precioActual(Date.parse("2026-12-01T12:00:00-03:00"), { ...PRECIOS, lanzamiento: 50000, lista: 50000 });
+  assert.equal(p.enOferta, false);
+  assert.equal(p.precio, 50000);
+  const q = precioActual(Date.parse("2026-12-01T12:00:00-03:00"), { ...PRECIOS, lanzamiento: 30000, lista: 60000 });
+  assert.equal(q.descuento, 50);
+});
