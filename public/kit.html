@@ -62,6 +62,8 @@
     .k-error { color: #ff8a8a; font-size: 14px; margin-top: 10px; min-height: 1em; }
     .k-celu { position: relative; justify-self: center; width: min(330px, 80vw); aspect-ratio: 9 / 16; border-radius: 34px; overflow: hidden; border: 8px solid #1d2024; box-shadow: 0 40px 90px -30px #000, 0 0 0 1px #2a2e33; background: #000; }
     .k-celu video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .k-celu-caja { justify-self: center; display: grid; justify-items: center; gap: 10px; }
+    .k-celu-nota { margin: 0; max-width: 330px; text-align: center; font-size: 12.5px; color: var(--muted, #9aa0a6); }
     .k-sonido { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); background: #0f1113d9; color: #fff; border: 1px solid #ffffff30; border-radius: 99px; padding: 8px 14px; font: 600 13px "Space Grotesk", sans-serif; cursor: pointer; white-space: nowrap; }
     .k-aviso { margin-top: 26px; border: 1px solid var(--linea); border-left: 4px solid var(--lima); background: #16191c; border-radius: 14px; padding: 16px 18px; font-size: 15px; line-height: 1.5; max-width: 600px; }
     .k-aviso b { color: var(--lima); }
@@ -150,9 +152,12 @@
           </div>
           <div class="k-aviso"><b>Antes de comprar:</b> esto no es ReelNext Studio ni una app con botones. Es una carpeta que se usa con <b>Claude</b> en tu computadora. Para usarla necesitás Claude con un plan pago y, para la voz, ElevenLabs o tu propia voz grabada. Ninguno de los dos está incluido.</div>
         </div>
+        <div class="k-celu-caja">
         <div class="k-celu" id="celu">
-          <video id="celu-video" muted loop playsinline preload="none" poster="/media/kit-personaje.jpg"></video>
+          <video id="celu-video" muted loop playsinline preload="none" poster="/media/kit-promo.jpg"></video>
           <button class="k-sonido" id="celu-sonido" type="button">🔇 Tocá para escuchar</button>
+        </div>
+        <p class="k-celu-nota">Video de presentación hecho con Google Flow. Los videos que arma el kit están más abajo.</p>
         </div>
       </div>
     </section>
@@ -386,11 +391,11 @@
       var boton = document.getElementById("celu-sonido");
       var celu = document.getElementById("celu");
       new IntersectionObserver(function (es) {
-        if (es[0].isIntersecting) { if (!v.src) v.src = "/media/kit-personaje.mp4"; v.play().catch(function () {}); }
+        if (es[0].isIntersecting) { if (!v.src) v.src = "/media/kit-promo.mp4"; v.play().catch(function () {}); }
         else { v.pause(); }
       }, { threshold: 0.3 }).observe(celu);
       function pintar() { boton.textContent = v.muted ? "🔇 Tocá para escuchar" : "🔊 Tocá para silenciar"; }
-      celu.addEventListener("click", function () { if (!v.src) v.src = "/media/kit-personaje.mp4"; v.muted = !v.muted; v.play().catch(function () {}); pintar(); if (!v.muted) una("celu", "KitVerVideo", { video: "portada" }); });
+      celu.addEventListener("click", function () { if (!v.src) v.src = "/media/kit-promo.mp4"; v.muted = !v.muted; v.play().catch(function () {}); pintar(); if (!v.muted) una("celu", "KitVerVideo", { video: "portada" }); });
 
       // Los 7 estilos: al tocar uno, se reproduce con sonido (y los demás se callan).
       document.querySelectorAll(".k-estilo[data-v]").forEach(function (art) {
