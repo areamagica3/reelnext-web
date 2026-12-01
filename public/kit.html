@@ -46,7 +46,7 @@
   <link rel="preload" href="/fonts/space-grotesk-v22.woff2" as="font" type="font/woff2" crossorigin />
   <style>
     .barra { background: #0f1113e6; backdrop-filter: blur(14px); border-bottom: 1px solid var(--linea); }
-    .k-portada { position: relative; overflow: hidden; padding: 112px 0 64px; }
+    .k-portada { position: relative; overflow: hidden; padding: 48px 0 64px; }
     .k-portada::before { content: ""; position: absolute; left: -260px; top: -160px; width: 900px; height: 900px; background: radial-gradient(circle, #7c5cff26, transparent 62%); pointer-events: none; }
     .k-portada .envolver { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center; }
     .k-portada h1 { font-size: clamp(34px, 5.2vw, 66px); line-height: 1.02; text-wrap: balance; margin: 18px 0 16px; }
@@ -115,8 +115,17 @@
     .k-tuyo b { display: block; font-family: Unbounded, sans-serif; font-size: 15px; margin-bottom: 8px; }
     .k-tuyo span { color: var(--muted); font-size: 14.5px; line-height: 1.5; }
     .k-tuyo .pedido { margin-top: 10px; background: #0f1113; border-left: 3px solid var(--lima); border-radius: 8px; padding: 8px 10px; font-size: 13.5px; color: var(--ink); }
+    .k-tira { display: grid; grid-auto-flow: column; grid-auto-columns: 112px; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 8px; margin: 4px 0 0; scrollbar-width: thin; }
+    .k-tira button { all: unset; display: block; box-sizing: border-box; cursor: pointer; scroll-snap-align: start; position: relative; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #000; border: 1px solid var(--linea); }
+    .k-tira button:focus-visible { outline: 2px solid var(--lima); outline-offset: 2px; }
+    .k-tira video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .k-tira span { position: absolute; left: 6px; bottom: 6px; background: #0f1113d9; color: #fff; border-radius: 99px; padding: 3px 8px; font: 700 11px "Space Grotesk", sans-serif; }
+    .k-tira-nota { color: var(--muted); font-size: 13.5px; margin: 2px 0 18px; }
     @media (max-width: 900px) {
-      .k-portada { padding-top: 92px; }
+      .k-portada h1 { font-size: 30px; margin: 4px 0 14px; }
+      .k-portada .k-bf { display: none; }
+      .k-tira { grid-auto-columns: calc((100% - 20px) / 3.25); }
+      .k-portada { padding-top: 20px; }
       .k-portada .envolver, .k-dos { grid-template-columns: 1fr; }
       .k-estilos { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .k-pasos, .k-pagas, .k-tuyo { grid-template-columns: 1fr; }
@@ -136,12 +145,23 @@
 
   <main>
     <div class="k-franja" data-oferta>🖤 BLACK FRIDAY EXTENDIDO · <span data-off2>41 %</span> OFF HASTA EL 10 DE ENERO</div>
-    <section class="k-portada" style="padding-top:48px">
+    <section class="k-portada">
       <div class="envolver">
         <div>
           <div class="k-bf" data-oferta><b>BLACK<br><span>FRIDAY</span></b><i>Extendido hasta el 10 de enero</i><span class="pct" data-off3>-41%</span></div>
           <h1>Hacé videos animados <span class="degrade">escribiéndole a Claude.</span></h1>
-          <p class="k-bajada">Un kit para tu computadora con 7 estilos de animación, Jack como personaje, voz con el tiempo exacto de cada palabra, música propia y el método paso a paso. Vos pedís y revisás; Claude escribe el código y arma el video.</p>
+          <!-- Cambio 282: lo primero que se ve son videos hechos con el kit (antes que el precio). Versiones cortas, mudas y livianas (~50 KB). -->
+          <div class="k-tira" id="tira" aria-label="Videos hechos con el kit">
+            <button type="button" data-ver="graficos"><video muted loop playsinline preload="none" poster="/media/kit-graficos.jpg" data-src="/media/kit-graficos-corto.mp4"></video><span>Gráficos</span></button>
+            <button type="button" data-ver="personaje"><video muted loop playsinline preload="none" poster="/media/kit-personaje.jpg" data-src="/media/kit-personaje-corto.mp4"></video><span>Personaje</span></button>
+            <button type="button" data-ver="historia"><video muted loop playsinline preload="none" poster="/media/kit-historia.jpg" data-src="/media/kit-historia-corto.mp4"></video><span>Historia</span></button>
+            <button type="button" data-ver="pizarra"><video muted loop playsinline preload="none" poster="/media/kit-pizarra.jpg" data-src="/media/kit-pizarra-corto.mp4"></video><span>Pizarra</span></button>
+            <button type="button" data-ver="mapa"><video muted loop playsinline preload="none" poster="/media/kit-mapa.jpg" data-src="/media/kit-mapa-corto.mp4"></video><span>Mapa</span></button>
+            <button type="button" data-ver="volumen"><video muted loop playsinline preload="none" poster="/media/kit-volumen.jpg" data-src="/media/kit-volumen-corto.mp4"></video><span>Volumen</span></button>
+            <button type="button" data-ver="relato3d"><video muted loop playsinline preload="none" poster="/media/kit-relato3d.jpg" data-src="/media/kit-relato3d-corto.mp4"></video><span>Fondo 3D</span></button>
+          </div>
+          <p class="k-tira-nota">↑ Hechos con el kit. Tocá uno para verlo entero con sonido.</p>
+          <p class="k-bajada">Un kit para tu computadora: 7 estilos, Jack como personaje, voz, música y el método paso a paso. Vos pedís y revisás; Claude escribe el código y arma el video.</p>
           <div id="comprar">
             <div class="k-precio"><span class="ahora" data-precio>$35.000</span><span class="antes" data-lista>$60.000</span><span class="off" data-off>-41 %</span></div>
             <p class="k-nota-precio" data-nota>Precio de Black Friday hasta el 10/01 a las 23:59. Desde el 11/01 cuesta $60.000. Pago único.</p>
@@ -413,6 +433,25 @@
             marco.replaceChildren(vid);
           }
           if (vid.paused) { vid.muted = false; vid.play().catch(function () {}); una("e" + art.dataset.v, "KitVerVideo", { video: art.dataset.v }); } else vid.pause();
+        });
+      });
+
+      // Cambio 282: la tira de la portada. Los cortos mudos arrancan cuando la tira se ve; al tocar uno, baja a su estilo y lo pasa entero con sonido.
+      var tira = document.getElementById("tira");
+      var cortos = tira.querySelectorAll("video");
+      new IntersectionObserver(function (es) {
+        cortos.forEach(function (c) {
+          if (es[0].isIntersecting) { if (!c.src) c.src = c.dataset.src; c.play().catch(function () {}); } else c.pause();
+        });
+      }, { threshold: 0.2 }).observe(tira);
+      tira.querySelectorAll("[data-ver]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var est = document.querySelector('.k-estilo[data-v="' + b.dataset.ver + '"]');
+          una("t" + b.dataset.ver, "KitTocoEjemplo", { video: b.dataset.ver });
+          if (!est) return;
+          est.scrollIntoView({ behavior: "instant", block: "center" });
+          var vid = est.querySelector("video");
+          if (!vid || vid.paused) est.click();
         });
       });
 
