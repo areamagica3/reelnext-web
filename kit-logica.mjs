@@ -1,8 +1,8 @@
 // Kit ReelNext (producto descargable): lógica pura, sin red ni base de datos. Tiene pruebas en kit-logica.test.mjs.
 import crypto from "node:crypto";
 
-/** Precio de lanzamiento hasta el 10/01/2027 a las 23:59 de Argentina; después, el precio de lista. El navegador no decide nada. */
-export const PRECIOS = Object.freeze({ lanzamiento: 35000, lista: 60000, hasta: Date.parse("2027-01-10T23:59:59-03:00") });
+/** Precio por defecto (cambio 283: $9.000 sin oferta). Si lanzamiento < lista, hay oferta hasta «hasta» y después rige la lista. El navegador no decide nada. */
+export const PRECIOS = Object.freeze({ lanzamiento: 9000, lista: 9000, hasta: Date.parse("2027-01-10T23:59:59-03:00") });
 
 export function precioActual(ahora = Date.now(), p = PRECIOS) {
   const enOferta = ahora <= p.hasta && p.lanzamiento < p.lista; // sin diferencia de precio no hay oferta

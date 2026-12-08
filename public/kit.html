@@ -101,7 +101,10 @@
     .k-bf b span { color: var(--lima); }
     .k-bf i { font-style: normal; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(13px, 1.3vw, 16px); color: #0f1113; background: var(--lima); align-self: flex-start; border-radius: 8px; padding: 5px 10px; margin-top: 10px; }
     .k-bf .pct { position: absolute; right: -22px; top: -22px; width: 84px; height: 84px; border-radius: 50%; background: var(--lima); color: #0f1113; display: grid; place-items: center; font-family: Unbounded, sans-serif; font-weight: 900; font-size: 22px; transform: rotate(12deg); }
-    .k-franja { background: var(--lima); color: #0f1113; text-align: center; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 14px; padding: 9px 12px; letter-spacing: .02em; position: relative; z-index: 5; margin-top: 68px; }
+    .k-franja { background: var(--lima); color: #0f1113; text-align: center; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 14px; padding: 9px 12px; letter-spacing: .02em; position: relative; z-index: 5; }
+    /* Cambio 283: el espacio bajo la barra fija va en main (antes lo daba la franja, que ahora puede estar oculta). */
+    body.landing > main { padding-top: 68px; }
+    [hidden] { display: none !important; }
     .k-aprende { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
     .k-aprende div { position: relative; background: linear-gradient(170deg, #1b1f12, #16191c 55%); border: 1px solid #d1fe1733; border-radius: 20px; padding: 22px 20px 20px; }
     .k-aprende .ico { font-size: 26px; display: block; margin-bottom: 10px; }
@@ -130,7 +133,8 @@
       .k-estilos { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .k-pasos, .k-pagas, .k-tuyo { grid-template-columns: 1fr; }
       .k-aprende { grid-template-columns: 1fr 1fr; gap: 12px; }
-      .k-franja { margin-top: 64px; font-size: 12.5px; }
+      .k-franja { font-size: 12.5px; }
+      body.landing > main { padding-top: 64px; }
       .k-bf .pct { right: -10px; top: -26px; width: 70px; height: 70px; font-size: 18px; }
     }
   </style>
@@ -144,11 +148,12 @@
   </header>
 
   <main>
-    <div class="k-franja" data-oferta>🖤 BLACK FRIDAY EXTENDIDO · <span data-off2>41 %</span> OFF HASTA EL 10 DE ENERO</div>
+    <!-- Cambio 283: precio $9.000 sin oferta. Lo de oferta arranca oculto y solo aparece si el servidor dice enOferta. -->
+    <div class="k-franja" data-oferta hidden>🖤 BLACK FRIDAY EXTENDIDO · <span data-off2>41 %</span> OFF HASTA EL 10 DE ENERO</div>
     <section class="k-portada">
       <div class="envolver">
         <div>
-          <div class="k-bf" data-oferta><b>BLACK<br><span>FRIDAY</span></b><i>Extendido hasta el 10 de enero</i><span class="pct" data-off3>-41%</span></div>
+          <div class="k-bf" data-oferta hidden><b>BLACK<br><span>FRIDAY</span></b><i>Extendido hasta el 10 de enero</i><span class="pct" data-off3>-41%</span></div>
           <h1>Hacé videos animados <span class="degrade">escribiéndole a Claude.</span></h1>
           <!-- Cambio 282: lo primero que se ve son videos hechos con el kit (antes que el precio). Versiones cortas, mudas y livianas (~50 KB). -->
           <div class="k-tira" id="tira" aria-label="Videos hechos con el kit">
@@ -163,8 +168,8 @@
           <p class="k-tira-nota">↑ Hechos con el kit. Tocá uno para verlo entero con sonido.</p>
           <p class="k-bajada">Un kit para tu computadora: 7 estilos, Jack como personaje, voz, música y el método paso a paso. Vos pedís y revisás; Claude escribe el código y arma el video.</p>
           <div id="comprar">
-            <div class="k-precio"><span class="ahora" data-precio>$35.000</span><span class="antes" data-lista>$60.000</span><span class="off" data-off>-41 %</span></div>
-            <p class="k-nota-precio" data-nota>Precio de Black Friday hasta el 10/01 a las 23:59. Desde el 11/01 cuesta $60.000. Pago único.</p>
+            <div class="k-precio"><span class="ahora" data-precio>$9.000</span><span class="antes" data-lista hidden></span><span class="off" data-off hidden></span></div>
+            <p class="k-nota-precio" data-nota>Pago único.</p>
             <button class="btn btn-luz btn-grande k-comprar" type="button" data-comprar>Comprar el kit</button>
             <p class="k-error" data-error role="alert"></p>
             <p class="k-medios">Pagás con Mercado Pago: tarjeta, dinero en cuenta o efectivo. Lo descargás apenas se aprueba el pago.</p>
@@ -320,7 +325,8 @@
     <section class="cierre">
       <div class="envolver">
         <h2 class="aparece">Tu primer video animado, <span class="degrade">hoy</span>.</h2>
-        <p class="regalo aparece" data-oferta>🖤 <b>Black Friday extendido:</b> <b data-precio>$35.000</b> hasta el 10 de enero. Un solo pago.</p>
+        <p class="regalo aparece" data-oferta hidden>🖤 <b>Black Friday extendido:</b> <b data-precio>$9.000</b> hasta el 10 de enero. Un solo pago.</p>
+        <p class="regalo aparece" data-sinoferta><b data-precio>$9.000</b>. Un solo pago.</p>
         <button class="btn btn-luz btn-grande k-comprar aparece" type="button" data-comprar>Comprar el kit</button>
         <p class="k-error" data-error role="alert"></p>
         <p class="k-legales">Al comprar aceptás los <a href="/kit/terminos">términos del kit</a>. <a class="k-arrep" href="/kit/arrepentimiento">Botón de arrepentimiento</a></p>
@@ -365,7 +371,13 @@
           document.querySelectorAll("[data-lista],[data-off]").forEach(function (e) { e.hidden = true; });
           document.querySelectorAll("[data-nota]").forEach(function (e) { e.textContent = "Pago único."; });
           document.querySelectorAll("[data-oferta]").forEach(function (e) { e.hidden = true; });
+          document.querySelectorAll("[data-sinoferta]").forEach(function (e) { e.hidden = false; });
         } else {
+          var fh = new Date(p.hasta - 3 * 3600e3); // hora de Argentina (UTC-3, sin horario de verano)
+          var hasta = ("0" + fh.getUTCDate()).slice(-2) + "/" + ("0" + (fh.getUTCMonth() + 1)).slice(-2);
+          document.querySelectorAll("[data-lista],[data-off],[data-oferta]").forEach(function (e) { e.hidden = false; });
+          document.querySelectorAll("[data-sinoferta]").forEach(function (e) { e.hidden = true; });
+          document.querySelectorAll("[data-nota]").forEach(function (e) { e.textContent = "Precio de oferta hasta el " + hasta + " a las 23:59. Después cuesta " + pesos(p.lista) + ". Pago único."; });
           document.querySelectorAll("[data-lista]").forEach(function (e) { e.textContent = pesos(p.lista); });
           document.querySelectorAll("[data-off]").forEach(function (e) { e.textContent = "-" + p.descuento + " %"; });
           document.querySelectorAll("[data-off2]").forEach(function (e) { e.textContent = p.descuento + " %"; });

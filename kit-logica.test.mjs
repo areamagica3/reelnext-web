@@ -3,13 +3,17 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { PRECIOS, codigoArrepentimiento, esReferenciaDelKit, evaluarPago, firmaValida, firmar, limitador, nuevaReferencia, precioActual, validarArrepentimiento } from "./kit-logica.mjs";
 
-test("precio: lanzamiento hasta el 10/01 23:59 de Argentina, lista desde el 11/01", () => {
-  assert.equal(precioActual(Date.parse("2026-12-01T12:00:00-03:00")).precio, 35000);
-  assert.equal(precioActual(Date.parse("2027-01-10T23:59:00-03:00")).precio, 35000);
-  assert.equal(precioActual(Date.parse("2027-01-11T00:00:01-03:00")).precio, 60000);
-  assert.equal(precioActual(Date.parse("2026-12-01T12:00:00-03:00")).descuento, 41);
-  assert.equal(precioActual(Date.parse("2027-02-01T12:00:00-03:00")).descuento, 0);
-  assert.equal(PRECIOS.lista, 60000);
+test("precio: $9.000 sin oferta por defecto; con oferta, lanzamiento hasta el 10/01 23:59 de Argentina y lista desde el 11/01", () => {
+  const d = precioActual(Date.parse("2026-12-08T12:00:00-03:00"));
+  assert.equal(d.precio, 9000);
+  assert.equal(d.enOferta, false);
+  assert.equal(d.descuento, 0);
+  const oferta = { ...PRECIOS, lanzamiento: 35000, lista: 60000 };
+  assert.equal(precioActual(Date.parse("2026-12-01T12:00:00-03:00"), oferta).precio, 35000);
+  assert.equal(precioActual(Date.parse("2027-01-10T23:59:00-03:00"), oferta).precio, 35000);
+  assert.equal(precioActual(Date.parse("2027-01-11T00:00:01-03:00"), oferta).precio, 60000);
+  assert.equal(precioActual(Date.parse("2026-12-01T12:00:00-03:00"), oferta).descuento, 41);
+  assert.equal(precioActual(Date.parse("2027-02-01T12:00:00-03:00"), oferta).descuento, 0);
 });
 
 test("referencias del kit: propias, al azar y verificables", () => {
